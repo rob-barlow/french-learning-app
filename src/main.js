@@ -117,8 +117,8 @@ function show(g){
   const v=cur.v,cj=v.conjugations;
   let h='<div>'+label+'</div><div class="big"></div>';
   h+='<div class="ex"><div class="fr"></div><div class="en"></div></div>';
-  h+='<table>'+Object.keys(TENSES).map(t=>'<tr><td>'+TENSES[t]+'</td><td>'+cj[t].map(x=>x||'—').join(', ')+'</td></tr>').join('')+
-     '<tr><td>participe passé</td><td>'+v.past_participle+' (aux. '+v.auxiliary+')</td></tr></table>';
+  h+='<details class="conj"><summary>Conjugations</summary><table>'+Object.keys(TENSES).map(t=>'<tr><td>'+TENSES[t]+'</td><td>'+cj[t].map(x=>x||'—').join(', ')+'</td></tr>').join('')+
+     '<tr><td>participe passé</td><td>'+v.past_participle+' (aux. '+v.auxiliary+')</td></tr></table></details>';
   r.innerHTML=h;
   r.querySelector('.big').textContent=expectedText()+(cur.mode==='meaning'?'   ('+(($('dir').value==='fr-en')?v.verb:v.english)+')':'');
   r.querySelector('.fr').textContent=v.example_fr;

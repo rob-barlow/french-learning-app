@@ -2,17 +2,17 @@
 @media (prefers-color-scheme:dark){:root{--bg:#161614;--card:#1f1f1c;--ink:#ecebe5;--mute:#9b9a92;--line:#34332e;--accent:#8aa4ff;--ok:#6fd49a;--okbg:#17301f;--bad:#ff8f86;--badbg:#3a1d1a;--near:#f0c35c;--nearbg:#352a10}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:1.25rem;margin:0 0 14px;letter-spacing:.2px}
-.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
-label.f{display:flex;flex-direction:column;font-size:.75rem;color:var(--mute);gap:4px;text-transform:uppercase;letter-spacing:.5px}
-select{font:inherit;font-size:.95rem;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-transform:none;letter-spacing:0}
+main{max-width:640px;margin:0 auto;padding:14px 16px 32px}
+h1{font-size:1.15rem;margin:0 0 10px;letter-spacing:.2px}
+.settings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+label.f{display:flex;flex-direction:column;font-size:.65rem;color:var(--mute);gap:4px;text-transform:uppercase;letter-spacing:.5px}
+select{font:inherit;font-size:.85rem;padding:6px 4px;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-transform:none;letter-spacing:0}
 .stats{display:flex;gap:16px;font-size:.85rem;color:var(--mute);margin-bottom:12px;flex-wrap:wrap}
 .stats b{color:var(--ink)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 22px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .tag{font-size:.75rem;color:var(--mute);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
 .prompt{font-size:2rem;font-weight:650;margin:0 0 4px;word-break:break-word}
-.sub{color:var(--mute);margin:0 0 18px;min-height:1.5em}
+.sub{color:var(--mute);margin:0 0 12px;min-height:1.5em}
 .hint{font-style:italic;color:var(--mute);margin:0 0 18px}
 form{display:flex;gap:8px}
 input[type=text]{flex:1;min-width:0;font:inherit;font-size:1.15rem;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
@@ -44,3 +44,8 @@ button.small{padding:3px 8px;font-size:.75rem}
 .prow .ptxt{flex:1 1 200px;min-width:0}
 .pilecheck{display:inline-flex;align-items:center;gap:6px;align-self:center;font-size:.95rem;cursor:pointer;color:var(--ok)}
 .pilecheck input{width:18px;height:18px;accent-color:var(--ok);cursor:pointer}
+.conj{margin-top:12px;font-size:.9rem}
+.conj summary{cursor:pointer;color:var(--mute)}
+.conj table{margin-top:6px}
+.result{margin-top:12px;padding:12px 14px}
+.ex{margin-top:10px;padding-top:10px}
