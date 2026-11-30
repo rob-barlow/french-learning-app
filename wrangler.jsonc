@@ -1,0 +1,14 @@
+{
+	"name": "french-learning-app",
+	"compatibility_date": "2026-11-30",
+	"observability": {
+		"enabled": true
+	},
+	"build": {
+		"command": "npm run build",
+		"watch_dir": "src"
+	},
+  "assets": {
+    "directory": "./dist"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "french-learning-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Verbes — French verb flashcards",
+  "scripts": {
+    "dev": "npx wrangler dev --ip 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}
