@@ -34,3 +34,13 @@ td:first-child{color:var(--mute);width:34%}
 .hidden{display:none}
 .foot{margin-top:18px;font-size:.78rem;color:var(--mute)}
 .foot a{color:inherit}
+.pilebtns{display:contents}
+button.small{padding:3px 8px;font-size:.75rem}
+.piles{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+.piles summary{cursor:pointer;font-weight:600}
+.piles h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.5px;color:var(--mute);margin:16px 0 6px}
+.piles .empty{color:var(--mute);font-size:.85rem;margin:0}
+.prow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:5px 0;border-bottom:1px solid var(--line)}
+.prow .ptxt{flex:1 1 200px;min-width:0}
+.pilecheck{display:inline-flex;align-items:center;gap:6px;align-self:center;font-size:.95rem;cursor:pointer;color:var(--ok)}
+.pilecheck input{width:18px;height:18px;accent-color:var(--ok);cursor:pointer}
