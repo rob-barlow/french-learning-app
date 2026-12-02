@@ -232,3 +232,21 @@ if(!VERBS.length){
   $('mode').value=store.settings.mode;$('dir').value=store.settings.dir;$('tier').value=store.settings.tier;$('pile').value=store.settings.pile;
   syncSettings();stats();newCard();
 }
+
+// ---- sign-in (shared auth service; the session cookie is scoped to the parent domain) ----
+const AUTH_URL = (import.meta.env.VITE_AUTH_URL || '').replace(/\/$/,'');
+async function loadUser(){
+  // wire the links first so they are never clickable in their placeholder state
+  $('signin').href=AUTH_URL+'/login?return_to='+encodeURIComponent(location.href);
+  $('signoutForm').action=AUTH_URL+'/logout';
+  $('signoutReturn').value=location.href;
+  let user=null;
+  if(AUTH_URL){
+    try{const r=await fetch(AUTH_URL+'/me',{credentials:'include'});if(r.ok)user=(await r.json()).user}catch(e){}
+  }
+  $('signin').classList.toggle('hidden',!AUTH_URL||!!user);
+  $('who').classList.toggle('hidden',!user);
+  $('signoutForm').classList.toggle('hidden',!user);
+  $('who').textContent=user?user.name:'';
+}
+loadUser();

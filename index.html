@@ -7,7 +7,17 @@
 </head>
 <body>
 <main>
-  <h1>Verbes <span style="color:var(--mute);font-weight:400">· French verb flashcards</span></h1>
+  <header class="top">
+    <h1>Verbes <span style="color:var(--mute);font-weight:400">· French verb flashcards</span></h1>
+    <div id="auth" class="auth">
+      <a id="signin" class="btn ghost hidden" href="#">Sign in with Google</a>
+      <span id="who" class="who hidden"></span>
+      <form id="signoutForm" method="POST" class="hidden">
+        <input type="hidden" name="return_to" id="signoutReturn">
+        <button class="ghost" type="submit">Sign out</button>
+      </form>
+    </div>
+  </header>
 
   <div class="settings">
     <label class="f">Mode
