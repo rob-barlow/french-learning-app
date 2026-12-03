@@ -1,5 +1,7 @@
 // The four drop-downs above the card. Changing any of them starts a fresh deck (see App).
 
+import language from '@language';
+
 export default function Settings({ settings, onChange }) {
   const field = key => ({ id: key, value: settings[key], onChange: e => onChange(key, e.target.value) });
 
@@ -17,17 +19,17 @@ export default function Settings({ settings, onChange }) {
       <label className={settings.mode === 'conj' ? 'f hidden' : 'f'} id="dirWrap">
         Direction
         <select {...field('dir')}>
-          <option value="fr-en">French → English</option>
-          <option value="en-fr">English → French</option>
+          <option value="fr-en">{`${language.name} → English`}</option>
+          <option value="en-fr">{`English → ${language.name}`}</option>
         </select>
       </label>
 
       <label className="f">
         Top verbs
         <select {...field('tier')}>
-          <option value="100">100</option>
-          <option value="500">500</option>
-          <option value="1000">1000</option>
+          {language.tiers.map(n => (
+            <option key={n} value={n}>{n}</option>
+          ))}
         </select>
       </label>
 

@@ -3,3 +3,7 @@ dist
 *.log
 .DS_Store
 .wrangler
+dist-it
+dist-es
+verbecc.log
+__pycache__

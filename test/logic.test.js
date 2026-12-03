@@ -2,7 +2,8 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { norm, strip, meanings, dropPronoun } from '../src/lib/text.js';
+import { norm, stripAccents, meanings, dropPronoun } from '../src/lib/text.js';
+import fr from '../src/languages/fr/index.js';
 import { grade, expectedText, feedbackFor, isCorrect } from '../src/lib/grade.js';
 import { inPool, drawFromDeck } from '../src/lib/deck.js';
 import { makeCard, describeCard } from '../src/lib/card.js';
@@ -16,38 +17,42 @@ const ETRE = {
     futur_simple: ['je serai', '', '', '', '', ''],
   },
 };
-const meaningCard = (dir = 'fr-en') => makeCard(ETRE, { mode: 'meaning', dir }, 1);
+const meaningCard = (dir = 'fr-en') => makeCard(ETRE, { mode: 'meaning', dir }, 1, fr);
 
 test('text helpers', () => {
-  assert.equal(strip('été à la fête'), 'ete a la fete');
+  assert.equal(stripAccents('été à la fête'), 'ete a la fete');
+  assert.equal(stripAccents('soñar ñandú', 'ñ'), 'soñar ñandu'); // ñ is a letter, not an accent, in Spanish
   assert.equal(norm('  J’ÉTAIS   là '), "j'étais là");
   assert.deepEqual(meanings('to be, to exist (somewhere); to stay'), ['be', 'exist', 'stay']);
-  assert.equal(dropPronoun("j'étais"), 'étais');
-  assert.equal(dropPronoun('nous sommes'), 'sommes');
+  // commas inside brackets are part of a note, not separate meanings
+  assert.deepEqual(meanings('to strip, to rob, to go through (votes, mail)'), ['strip', 'rob', 'go through']);
+  assert.deepEqual(meanings("to flee (s'enfuir: to run away, to escape)"), ['flee']);
+  assert.equal(dropPronoun("j'étais", fr.pronouns), 'étais');
+  assert.equal(dropPronoun('nous sommes', fr.pronouns), 'sommes');
 });
 
 test('grading: French → English', () => {
   const card = meaningCard('fr-en');
-  assert.equal(grade('to be', card), 'ok');
-  assert.equal(grade('exist', card), 'ok'); // any listed meaning, "to" optional, brackets ignored
-  assert.equal(grade('banana', card), 'bad');
-  assert.equal(grade('   ', card), null); // nothing typed
+  assert.equal(grade('to be', card, fr), 'ok');
+  assert.equal(grade('exist', card, fr), 'ok'); // any listed meaning, "to" optional, brackets ignored
+  assert.equal(grade('banana', card, fr), 'bad');
+  assert.equal(grade('   ', card, fr), null); // nothing typed
 });
 
 test('grading: English → French allows missing accents as "near"', () => {
   const card = meaningCard('en-fr');
-  assert.equal(grade('être', card), 'ok');
-  assert.equal(grade('etre', card), 'near');
-  assert.equal(grade('avoir', card), 'bad');
+  assert.equal(grade('être', card, fr), 'ok');
+  assert.equal(grade('etre', card, fr), 'near');
+  assert.equal(grade('avoir', card, fr), 'bad');
 });
 
 test('grading: conjugation makes the pronoun optional', () => {
   const card = { ...meaningCard(), mode: 'conj', expected: 'nous sommes' };
-  assert.equal(grade('nous sommes', card), 'ok');
-  assert.equal(grade('sommes', card), 'ok');
+  assert.equal(grade('nous sommes', card, fr), 'ok');
+  assert.equal(grade('sommes', card, fr), 'ok');
   const accented = { ...card, expected: 'vous êtes' };
-  assert.equal(grade('vous etes', accented), 'near');
-  assert.equal(grade('vous serez', accented), 'bad');
+  assert.equal(grade('vous etes', accented, fr), 'near');
+  assert.equal(grade('vous serez', accented, fr), 'bad');
 });
 
 test('feedback labels; "skip" is shown in the "bad" colour', () => {
@@ -93,19 +98,19 @@ test('drawFromDeck: skips verbs that left the selection, and handles an empty se
 
 test('cards: conjugation cards only ask about forms that exist', () => {
   for (let i = 0; i < 200; i++) {
-    const card = makeCard(ETRE, { mode: 'conj', dir: 'fr-en' }, i);
+    const card = makeCard(ETRE, { mode: 'conj', dir: 'fr-en' }, i, fr);
     assert.ok(card.expected, 'expected form must not be empty');
     assert.notEqual(card.tense, 'passe_compose'); // that tense is entirely empty
   }
 });
 
 test('describeCard', () => {
-  assert.deepEqual(describeCard(meaningCard('fr-en')), { tag: 'French → English', prompt: 'être', sub: '#1' });
-  assert.deepEqual(describeCard(meaningCard('en-fr')), {
+  assert.deepEqual(describeCard(meaningCard('fr-en'), fr), { tag: 'French → English', prompt: 'être', sub: '#1' });
+  assert.deepEqual(describeCard(meaningCard('en-fr'), fr), {
     tag: 'English → French', prompt: ETRE.english, sub: 'Type the infinitive · #1',
   });
   const conj = { ...meaningCard(), mode: 'conj', tense: 'present', person: 3 };
-  assert.deepEqual(describeCard(conj), {
+  assert.deepEqual(describeCard(conj, fr), {
     tag: 'Conjugate · présent', prompt: 'être', sub: ETRE.english + ' — nous',
   });
 });

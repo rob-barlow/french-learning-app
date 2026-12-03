@@ -10,7 +10,7 @@
 // Piles live in useProgress; this hook reads them and asks for changes through `setPile`.
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import VERBS from '../data/verbs.js';
+import language from '@language';
 import { makeCard } from '../lib/card.js';
 import { drawFromDeck } from '../lib/deck.js';
 import { grade, isCorrect } from '../lib/grade.js';
@@ -33,7 +33,7 @@ export function useQuiz({ settings, piles, setPile }) {
   // `forSettings`/`forPiles` default to the current ones; callers pass new values when they have
   // just changed them and React has not re-rendered yet.
   function nextCard(forSettings = settings, forPiles = piles) {
-    const verb = drawFromDeck(deck.current, VERBS, forSettings, forPiles, lastVerb.current);
+    const verb = drawFromDeck(deck.current, language.verbs, forSettings, forPiles, lastVerb.current);
     setOutcome(null);
     setInput('');
     if (!verb) {
@@ -42,7 +42,7 @@ export function useQuiz({ settings, piles, setPile }) {
     }
     lastVerb.current = verb.verb;
     cardCount.current += 1;
-    setCard(makeCard(verb, forSettings, cardCount.current));
+    setCard(makeCard(verb, forSettings, cardCount.current, language));
   }
 
   // Throw the deck away and start again (settings changed, or progress was reset).
@@ -83,7 +83,7 @@ export function useQuiz({ settings, piles, setPile }) {
   function submit() {
     if (!card) return;
     if (outcome) return nextCard();
-    const result = grade(input, card);
+    const result = grade(input, card, language);
     if (result) answer(result);
   }
 

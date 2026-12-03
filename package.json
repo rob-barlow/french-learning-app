@@ -6,13 +6,19 @@
   "description": "Verbes — French verb flashcards",
   "scripts": {
     "dev": "vite --port 8788 --host",
+    "dev:it": "cross-env VITE_LANG=it vite --port 8790 --host",
+    "dev:es": "cross-env VITE_LANG=es vite --port 8791 --host",
     "dev:wrangler": "npx wrangler dev --port 8788 --ip 0.0.0.0",
     "build": "vite build",
+    "build:it": "cross-env VITE_LANG=it vite build --outDir dist-it",
+    "build:es": "cross-env VITE_LANG=es vite build --outDir dist-es",
+    "build:all": "npm run build && npm run build:it && npm run build:es",
     "preview": "vite preview",
     "test": "node --test"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^5.2.0",
+    "cross-env": "^10.1.0",
     "vite": "^7.0.0"
   },
   "dependencies": {

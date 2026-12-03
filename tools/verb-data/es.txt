@@ -1,0 +1,103 @@
+# Spanish verbs, most frequent first (the line order IS the rank). Format:
+#   infinitive | English meanings (; or , separated, "(...)" ignored when marking) | example sentence | its English translation
+# Text in (...) is a note and is ignored when marking. After editing run: python tools/verb-data/build.py es
+ser | to be (permanent) | Mi hermana es médica y vive en Madrid. | My sister is a doctor and lives in Madrid.
+estar | to be (location or state) | Estamos en casa y esperamos tu llamada. | We are at home and are waiting for your call.
+haber | to have (auxiliary); there is | Hay muchas personas en la plaza. | There are many people in the square.
+tener | to have; to hold | Tengo dos hermanos y una hermana. | I have two brothers and a sister.
+hacer | to do; to make | ¿Qué haces esta tarde? | What are you doing this afternoon?
+poder | to be able to; can | No puedo ir a la fiesta hoy. | I can't go to the party today.
+decir | to say; to tell | Ella dice que llegará tarde. | She says she will arrive late.
+ir | to go | Mañana vamos a la playa. | Tomorrow we are going to the beach.
+ver | to see | Veo un pájaro en el árbol. | I see a bird in the tree.
+dar | to give | Te voy a dar un regalo. | I am going to give you a gift.
+saber | to know (a fact); to know how to | No sé dónde está la estación. | I don't know where the station is.
+querer | to want; to love | Quiero un café con leche. | I want a coffee with milk.
+llegar | to arrive | El tren llega a las ocho. | The train arrives at eight.
+pasar | to pass; to happen; to spend (time) | ¿Qué pasó anoche? | What happened last night?
+deber | to have to; to owe; should | Debes estudiar más para el examen. | You must study more for the exam.
+poner | to put; to place | Pon los libros sobre la mesa. | Put the books on the table.
+parecer | to seem; to look like | Parece que va a llover. | It looks like it is going to rain.
+quedar | to remain; to stay; to arrange to meet | Quedamos en el café a las cinco. | We agreed to meet at the café at five.
+creer | to believe; to think | Creo que tienes razón. | I think you are right.
+hablar | to speak; to talk | Hablamos español en casa. | We speak Spanish at home.
+llevar | to carry; to take; to wear | Ella lleva un abrigo rojo. | She is wearing a red coat.
+dejar | to leave; to let; to allow | Dejé las llaves en la mesa. | I left the keys on the table.
+seguir | to follow; to continue | Sigue recto hasta el semáforo. | Keep going straight until the traffic light.
+encontrar | to find; to meet | No encuentro mis gafas. | I can't find my glasses.
+llamar | to call; to name | Te llamo mañana por la mañana. | I'll call you tomorrow morning.
+venir | to come | ¿Vienes a cenar con nosotros? | Are you coming to have dinner with us?
+pensar | to think | Pienso en mis vacaciones. | I'm thinking about my vacation.
+salir | to leave; to go out | Salimos de casa a las siete. | We leave the house at seven.
+volver | to return; to come back | Vuelvo a casa después del trabajo. | I go back home after work.
+tomar | to take; to drink | Tomo un café cada mañana. | I have a coffee every morning.
+conocer | to know (a person or place); to meet | Conozco a tu hermano desde hace años. | I have known your brother for years.
+vivir | to live | Mis abuelos viven en un pueblo pequeño. | My grandparents live in a small village.
+sentir | to feel; to regret | Siento mucho el retraso. | I am very sorry for the delay.
+tratar | to try; to treat; to deal with | Trato de llegar temprano. | I try to arrive early.
+mirar | to look at; to watch | Mira esta foto de mi viaje. | Look at this photo from my trip.
+contar | to count; to tell (a story) | Mi abuelo cuenta historias increíbles. | My grandfather tells incredible stories.
+empezar | to begin; to start | La película empieza a las nueve. | The movie starts at nine.
+esperar | to wait; to hope; to expect | Espero que te guste el regalo. | I hope you like the gift.
+buscar | to look for; to search | Busco un apartamento en el centro. | I'm looking for an apartment downtown.
+existir | to exist | Esa tienda ya no existe. | That shop no longer exists.
+entrar | to enter; to go in | Entramos en el museo por la puerta principal. | We entered the museum through the main door.
+trabajar | to work | Trabajo en una oficina cerca de aquí. | I work in an office near here.
+escribir | to write | Escribo un correo a mi jefe. | I'm writing an email to my boss.
+perder | to lose; to miss | Perdí el autobús esta mañana. | I missed the bus this morning.
+producir | to produce | Esta fábrica produce mil coches al mes. | This factory produces a thousand cars a month.
+ocurrir | to happen; to occur | ¿Qué ocurrió después? | What happened next?
+entender | to understand | No entiendo esta pregunta. | I don't understand this question.
+pedir | to ask for; to order | Voy a pedir una sopa. | I'm going to order a soup.
+recibir | to receive; to get | Recibimos muchas cartas ayer. | We received many letters yesterday.
+recordar | to remember; to remind | ¿Recuerdas el nombre del hotel? | Do you remember the name of the hotel?
+terminar | to finish; to end | Terminamos el proyecto el viernes. | We finished the project on Friday.
+permitir | to allow; to permit | No permiten fumar aquí. | They don't allow smoking here.
+aparecer | to appear; to show up | El sol apareció entre las nubes. | The sun appeared between the clouds.
+conseguir | to get; to obtain; to manage to | Conseguí las entradas para el concierto. | I got the tickets for the concert.
+comenzar | to begin; to start | El curso comenzará en septiembre. | The course will begin in September.
+servir | to serve; to be useful | ¿Para qué sirve esta herramienta? | What is this tool used for?
+sacar | to take out; to get | Saca la basura, por favor. | Take out the trash, please.
+necesitar | to need | Necesito tu ayuda con este problema. | I need your help with this problem.
+mantener | to maintain; to keep | Mantén la calma, por favor. | Please stay calm.
+resultar | to turn out; to result | El examen resultó fácil. | The exam turned out to be easy.
+leer | to read | Leo un libro antes de dormir. | I read a book before sleeping.
+caer | to fall | Las hojas caen en otoño. | The leaves fall in autumn.
+cambiar | to change | Quiero cambiar de trabajo. | I want to change jobs.
+presentar | to present; to introduce | Te presento a mi amigo Carlos. | Let me introduce you to my friend Carlos.
+crear | to create | Ella crea joyas a mano. | She creates jewelry by hand.
+abrir | to open | Abre la ventana, por favor. | Open the window, please.
+considerar | to consider | Considero que es una buena idea. | I consider it a good idea.
+oír | to hear | Oigo música en el piso de arriba. | I hear music from the upstairs flat.
+acabar | to finish; to end up | Acabo de llegar a casa. | I have just arrived home.
+convertir | to convert; to turn into | El agua se convierte en hielo. | Water turns into ice.
+ganar | to win; to earn | Nuestro equipo ganó el partido. | Our team won the match.
+formar | to form; to make up | Los niños forman una fila. | The children form a line.
+traer | to bring | ¿Puedes traer el pan? | Can you bring the bread?
+partir | to leave; to split; to divide | El barco parte a medianoche. | The boat leaves at midnight.
+morir | to die | La planta murió por falta de agua. | The plant died from lack of water.
+aceptar | to accept | Aceptamos tu invitación con gusto. | We gladly accept your invitation.
+realizar | to carry out; to achieve | Realizaron un estudio muy completo. | They carried out a very thorough study.
+suponer | to suppose; to assume | Supongo que ya lo sabes. | I suppose you already know.
+comprender | to understand; to comprehend | Comprendo tu preocupación. | I understand your concern.
+lograr | to achieve; to manage to | Logré terminar a tiempo. | I managed to finish on time.
+explicar | to explain | La profesora explica la lección. | The teacher explains the lesson.
+preguntar | to ask (a question) | Pregunta al camarero cuánto cuesta. | Ask the waiter how much it costs.
+tocar | to touch; to play (an instrument) | Mi primo toca la guitarra muy bien. | My cousin plays the guitar very well.
+reconocer | to recognize; to admit | Reconozco esa canción. | I recognize that song.
+estudiar | to study | Estudio italiano por las noches. | I study Italian in the evenings.
+alcanzar | to reach; to catch up with | No alcanzo el estante más alto. | I can't reach the top shelf.
+nacer | to be born | Mi hija nació en primavera. | My daughter was born in spring.
+dirigir | to direct; to lead; to manage | Ella dirige una empresa pequeña. | She runs a small company.
+correr | to run | Corro por el parque cada mañana. | I run in the park every morning.
+utilizar | to use; to utilize | Utilizamos papel reciclado. | We use recycled paper.
+pagar | to pay | Pago la cuenta con tarjeta. | I'll pay the bill by card.
+ayudar | to help | ¿Me ayudas con la maleta? | Can you help me with the suitcase?
+comer | to eat | Comemos a las dos. | We eat at two.
+jugar | to play (a game) | Los niños juegan en el jardín. | The children are playing in the garden.
+escuchar | to listen to | Escucho la radio por la mañana. | I listen to the radio in the morning.
+cumplir | to fulfil; to turn (age) | Mañana cumplo treinta años. | Tomorrow I turn thirty.
+ofrecer | to offer | Te ofrezco mi ayuda. | I offer you my help.
+descubrir | to discover | Descubrimos un café muy bonito. | We discovered a very nice café.
+levantar | to lift; to raise | Levanta la mano si tienes una pregunta. | Raise your hand if you have a question.
+intentar | to try; to attempt | Intenté llamarte, pero no contestaste. | I tried to call you, but you didn't answer.

@@ -1,0 +1,18 @@
+{
+	// The Spanish site. Deploy with:  npx wrangler deploy -c wrangler.es.jsonc
+	// (the French site is wrangler.jsonc and builds into dist/)
+	"name": "spanish-learning-app",
+	"compatibility_date": "2026-11-30",
+	"observability": {
+		"enabled": true
+	},
+	"build": {
+		"command": "npm run build:es",
+		"watch_dir": "src"
+	},
+	"assets": {
+		"directory": "./dist-es"
+	},
+	// Served at https://es.robdev.uk (the domain must be on Cloudflare DNS).
+	"routes": [{ "pattern": "es.robdev.uk", "custom_domain": true }]
+}

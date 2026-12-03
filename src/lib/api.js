@@ -2,13 +2,13 @@
 // Authentication is the shared session cookie set by the auth service, so every call sends
 // credentials; there are no tokens to manage here.
 
-import { LANG } from './constants.js';
+import language from '@language';
 
 // Where the API lives. Empty means "no account sync": the app works from localStorage only.
 export const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 async function request(path, { method = 'GET', body } = {}) {
-  const res = await fetch(`${API_URL}/languages/${LANG}/piles${path}`, {
+  const res = await fetch(`${API_URL}/languages/${language.code}/piles${path}`, {
     method,
     credentials: 'include',
     headers: body ? { 'Content-Type': 'application/json' } : undefined,

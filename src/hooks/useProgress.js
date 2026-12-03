@@ -8,8 +8,9 @@
 // `piles` and call `setPile`.
 
 import { useEffect, useRef, useState } from 'react';
+import language from '@language';
 import { api, API_URL } from '../lib/api.js';
-import { DEFAULT_SETTINGS, STORAGE_KEY } from '../lib/constants.js';
+import { DEFAULT_SETTINGS } from '../lib/constants.js';
 import { mergePiles, planSync, samePiles } from '../lib/sync.js';
 
 // What's saved: { settings, piles, owner }. `owner` is the account these piles were last synced
@@ -18,7 +19,7 @@ import { mergePiles, planSync, samePiles } from '../lib/sync.js';
 function load() {
   const fresh = { settings: DEFAULT_SETTINGS, piles: {}, owner: null };
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    const saved = JSON.parse(localStorage.getItem(language.storageKey));
     if (saved && saved.settings) {
       return {
         settings: { ...DEFAULT_SETTINGS, ...saved.settings },
@@ -45,7 +46,7 @@ export function useProgress(user) {
   // Keep the local copy up to date.
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      localStorage.setItem(language.storageKey, JSON.stringify(progress));
     } catch {
       // not being able to save locally is not fatal
     }

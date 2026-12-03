@@ -1,6 +1,7 @@
 # Verbes — French verb flashcards
 
-A small browser app for practising the most common French verbs.
+A small browser app for practising the most common verbs of a language: French, Italian or Spanish
+(one codebase, a separate site for each).
 Quiz yourself on meanings (FR→EN or EN→FR) or on conjugations (présent, imparfait,
 passé composé, futur simple) across the top 100 / 500 / 1000 verbs. Progress is
 stored in `localStorage`.
@@ -11,8 +12,11 @@ Built with [React](https://react.dev/) and [Vite](https://vite.dev/).
 
 ```bash
 npm install
-npm run dev       # Vite dev server with hot reload (port 8788, uses .env.development)
-npm run build     # production build into dist/
+npm run dev       # French: Vite dev server with hot reload (port 8788, uses .env.development)
+npm run dev:it    # Italian (port 8790)      npm run dev:es    # Spanish (port 8791)
+npm run build     # French production build into dist/
+npm run build:it  # Italian into dist-it/    npm run build:es  # Spanish into dist-es/
+npm run build:all # all three
 npm run preview   # serve the built dist/ locally
 npm test          # unit tests for the quiz logic
 npm run dev:wrangler  # run the production build under wrangler (uses .env.production)
@@ -50,6 +54,17 @@ npm run dev                            # http://localhost:8788
 
 Then sign in on `http://localhost:8788`. The cookie is set for `localhost`, so it works across ports.
 
+## Languages
+
+Each language is a folder in `src/languages/` with its configuration and verb data; a build picks
+one (`VITE_LANG=fr|it|es`, default `fr`) and bundles only that. See
+[src/languages/README.md](src/languages/README.md). Italian and Spanish data is generated, see
+[tools/verb-data/README.md](tools/verb-data/README.md) (the verbs are the top 100 for now).
+
+Each site deploys separately: `wrangler.jsonc` is French, `wrangler.it.jsonc` and `wrangler.es.jsonc`
+the others (`npx wrangler deploy -c wrangler.it.jsonc`). Before a new site can sign people in, its host
+must be allowed by the `ALLOWED_HOSTS` setting of both the `auth` and `languages-api` services.
+
 ## Project layout
 
 A small React app (plain JavaScript/JSX, no other libraries). Logic is in plain modules with
@@ -65,10 +80,11 @@ src/
     useProgress.js    saved settings + piles (localStorage + account sync); the one place that knows where
     useQuiz.js        current card, answering, session score, "count as correct"
     useUser.js        who is signed in (asks the auth service)
+  languages/          one folder per language: config, meta, verbs (see its README)
   lib/                pure logic, no React: grade.js, deck.js, card.js, text.js, sync.js, api.js, constants.js
-  data/verbs.js       verb data: rank, meaning, example, conjugations
   style.css           styles (light/dark)
-test/logic.test.js    unit tests for lib/ (npm test)
+test/                 unit tests (npm test): the logic, the sync rules, and every language's data
+tools/verb-data/      generates the Italian and Spanish verb data (needs Python, see its README)
 vite.config.js
 ```
 
@@ -76,6 +92,9 @@ Reading order: `App.jsx` → `hooks/useQuiz.js` → `lib/grade.js` / `lib/deck.j
 
 ## Data
 
-`src/data/verbs.js` exports an array of verbs, each with `rank`, `verb`, `tier`,
-`english`, `example_fr`/`example_en`, `past_participle`, `auxiliary` and
-`conjugations`. Frequency ranks come from Lexique 3.83 (CC BY-SA).
+Verb data lives with each language: `src/languages/<code>/verbs.js`. The shape is described in
+[src/languages/README.md](src/languages/README.md); `npm test` checks every language's data against it.
+
+- **French**: ranks come from Lexique 3.83 (CC BY-SA); top 1000 verbs.
+- **Italian and Spanish**: the top 100, written and generated with the tools in `tools/verb-data/`.
+  The example sentences and the frequency order have **not** been reviewed by a native speaker.

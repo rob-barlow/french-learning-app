@@ -2,6 +2,7 @@
 // feedback and the "next" controls.
 
 import { useEffect, useRef } from 'react';
+import language from '@language';
 import { describeCard } from '../lib/card.js';
 import Feedback from './Feedback.jsx';
 import PileOffer from './PileOffer.jsx';
@@ -22,7 +23,7 @@ export default function FlashCard({ quiz, setPile }) {
   }, [answered, card?.id]);
 
   const text = card
-    ? describeCard(card)
+    ? describeCard(card, language)
     : { tag: '', prompt: 'Nothing here yet', sub: 'No verbs in this selection. Pick another pile, or answer some cards first.' };
 
   return (

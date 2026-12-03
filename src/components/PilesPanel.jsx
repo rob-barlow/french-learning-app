@@ -1,11 +1,11 @@
 // "My piles": the collapsible list of every verb the user has sorted, with buttons to move them.
 
 import { useState } from 'react';
-import VERBS from '../data/verbs.js';
+import language from '@language';
 import { PILES } from '../lib/constants.js';
 
 function PileSection({ pile, piles, setPile }) {
-  const verbs = VERBS.filter(v => piles[v.verb] === pile);
+  const verbs = language.verbs.filter(v => piles[v.verb] === pile);
   const otherPiles = Object.keys(PILES).filter(p => p !== pile);
 
   return (

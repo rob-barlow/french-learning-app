@@ -1,0 +1,101 @@
+// Checks every language's configuration and verb data, and that the marking logic accepts
+// every correct answer in every language. Run with: npm test
+//
+// Add a language folder under src/languages/ and add its code to CODES below.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { grade } from '../src/lib/grade.js';
+import { makeCard } from '../src/lib/card.js';
+import { meanings } from '../src/lib/text.js';
+
+import fr from '../src/languages/fr/index.js';
+import it from '../src/languages/it/index.js';
+import es from '../src/languages/es/index.js';
+
+const LANGUAGES = { fr, it, es };
+
+// What languages-api accepts as a verb (see its src/config.js): the whole list must be saveable.
+const API_VERB_PATTERN = /^[\p{L}\p{M}'’ -]{1,64}$/u;
+
+for (const [code, language] of Object.entries(LANGUAGES)) {
+  const { verbs } = language;
+  // The French data predates this check and has gaps (e.g. the impersonal "falloir" has null forms).
+  const mayHaveGaps = code === 'fr';
+
+  test(`${code}: configuration is complete`, () => {
+    assert.equal(language.code, code);
+    for (const field of ['name', 'title', 'tagline', 'storageKey', 'credit']) {
+      assert.ok(typeof language[field] === 'string' && language[field], `${field} must be a non-empty string`);
+    }
+    assert.equal(language.persons.length, 6);
+    assert.ok(language.tenses.length > 0);
+    assert.ok(language.pronouns instanceof RegExp);
+    assert.equal(typeof language.strip, 'function');
+    assert.ok(language.participle.label);
+    assert.ok(language.tiers.length > 0 && language.tiers.every(n => n <= verbs.length), 'tiers must not exceed the verbs available');
+  });
+
+  test(`${code}: verb data is well formed`, () => {
+    assert.ok(verbs.length >= 100);
+    const names = new Set();
+    verbs.forEach((v, i) => {
+      const where = `${code} #${i + 1} ${v.verb}`;
+      assert.equal(v.rank, i + 1, `${where}: ranks must run 1, 2, 3, ... in order`);
+      assert.ok(!names.has(v.verb), `${where}: listed twice`);
+      names.add(v.verb);
+      assert.match(v.verb, API_VERB_PATTERN, `${where}: the API would reject this verb`);
+      for (const field of ['english', 'example', 'example_en', 'past_participle']) {
+        assert.ok(typeof v[field] === 'string' && v[field].trim(), `${where}: ${field} is empty`);
+      }
+      assert.ok(meanings(v.english).length > 0, `${where}: english has no usable meaning`);
+      if (language.participle.auxiliary) assert.ok(v.auxiliary, `${where}: auxiliary is missing`);
+      for (const { key } of language.tenses) {
+        const forms = v.conjugations[key];
+        assert.ok(Array.isArray(forms) && forms.length === language.persons.length, `${where}: ${key} needs one form per person`);
+        assert.ok(forms.every(f => typeof f === 'string' || (mayHaveGaps && f === null)), `${where}: ${key} forms must be strings`);
+        if (!mayHaveGaps) {
+          assert.ok(forms.every(Boolean), `${where}: ${key} has an empty form`);
+          assert.ok(forms.every(f => language.pronouns.test(f)), `${where}: ${key} forms should start with a pronoun: ${forms}`);
+        }
+      }
+    });
+  });
+
+  test(`${code}: every correct answer is marked correct`, () => {
+    for (const v of verbs) {
+      // meaning questions, both directions
+      for (const dir of ['fr-en', 'en-fr']) {
+        const card = makeCard(v, { mode: 'meaning', dir }, 1, language);
+        const answer = dir === 'fr-en' ? meanings(v.english)[0] : v.verb;
+        assert.equal(grade(answer, card, language), 'ok', `${v.verb} ${dir}: "${answer}"`);
+      }
+      // conjugation questions: the exact form, the form without its pronoun, and without accents
+      for (const { key } of language.tenses) {
+        v.conjugations[key].forEach((form, person) => {
+          if (!form) return;
+          const card = { ...makeCard(v, { mode: 'conj', dir: 'fr-en' }, 1, language), tense: key, person, expected: form };
+          assert.equal(grade(form, card, language), 'ok', `${v.verb} ${key}[${person}]: "${form}"`);
+          const bare = form.replace(language.pronouns, '');
+          assert.equal(grade(bare, card, language), 'ok', `${v.verb} ${key}[${person}] without pronoun: "${bare}"`);
+          assert.notEqual(grade(language.strip(form), card, language), 'bad', `${v.verb} ${key}[${person}] without accents`);
+        });
+      }
+    }
+  });
+}
+
+test('Spanish: ñ is not treated as an accent', () => {
+  const card = { mode: 'meaning', dir: 'en-fr', v: { verb: 'soñar', english: 'to dream' } };
+  assert.equal(grade('soñar', card, es), 'ok');
+  assert.equal(grade('sonar', card, es), 'bad'); // a different verb, not a missing accent
+  assert.equal(grade('sonar', { ...card, v: { verb: 'sonar', english: 'to sound' } }, es), 'ok');
+});
+
+test('Italian: the pronoun is optional, accents are "near"', () => {
+  const card = { mode: 'conj', dir: 'fr-en', expected: 'lui è andato', v: { english: 'to go' } };
+  assert.equal(grade('lui è andato', card, it), 'ok');
+  assert.equal(grade('lei è andato', card, it), 'ok'); // any pronoun is dropped
+  assert.equal(grade('è andato', card, it), 'ok');
+  assert.equal(grade('e andato', card, it), 'near');
+});

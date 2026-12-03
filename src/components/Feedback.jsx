@@ -1,7 +1,7 @@
 // The box shown after answering: right/wrong, the correct answer, an example sentence, and a
 // collapsible conjugation table.
 
-import { TENSES } from '../lib/constants.js';
+import language from '@language';
 import { expectedText, feedbackFor, otherSideText } from '../lib/grade.js';
 
 export default function Feedback({ card, grade }) {
@@ -18,7 +18,7 @@ export default function Feedback({ card, grade }) {
       <div className="big">{answerLine}</div>
 
       <div className="ex">
-        <div className="fr">{v.example_fr}</div>
+        <div className="fr">{v.example}</div>
         <div className="en">{v.example_en}</div>
       </div>
 
@@ -26,16 +26,18 @@ export default function Feedback({ card, grade }) {
         <summary>Conjugations</summary>
         <table>
           <tbody>
-            {Object.keys(TENSES).map(tense => (
-              <tr key={tense}>
-                <td>{TENSES[tense]}</td>
+            {language.tenses.map(({ key, label }) => (
+              <tr key={key}>
+                <td>{label}</td>
                 {/* a missing form is shown as a dash */}
-                <td>{v.conjugations[tense].map(form => form || '—').join(', ')}</td>
+                <td>{v.conjugations[key].map(form => form || '—').join(', ')}</td>
               </tr>
             ))}
             <tr>
-              <td>participe passé</td>
-              <td>{`${v.past_participle} (aux. ${v.auxiliary})`}</td>
+              <td>{language.participle.label}</td>
+              <td>
+                {language.participle.auxiliary ? `${v.past_participle} (aux. ${v.auxiliary})` : v.past_participle}
+              </td>
             </tr>
           </tbody>
         </table>

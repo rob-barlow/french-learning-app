@@ -2,7 +2,7 @@
 // and wires them to the components, which are otherwise just markup.
 
 import { useEffect } from 'react';
-import VERBS from './data/verbs.js';
+import language from '@language';
 import FlashCard from './components/FlashCard.jsx';
 import Header from './components/Header.jsx';
 import PilesPanel from './components/PilesPanel.jsx';
@@ -36,7 +36,7 @@ export default function App() {
     quiz.startOver(settings, {});
   }
 
-  if (!VERBS.length) {
+  if (!language.verbs.length) {
     return <main><p>Could not load verb data.</p></main>;
   }
 
@@ -48,7 +48,7 @@ export default function App() {
       <FlashCard quiz={quiz} setPile={setPile} />
       <PilesPanel piles={piles} setPile={setPile} />
       <p className="foot">
-        Tip: press Enter to check, Enter again for the next card. Accents are optional — a missing accent is marked "nearly". Frequency ranks: Lexique 3.83 (CC BY-SA).
+        {`Tip: press Enter to check, Enter again for the next card. Accents are optional — a missing accent is marked "nearly". ${language.credit}`}
       </p>
     </main>
   );

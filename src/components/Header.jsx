@@ -1,10 +1,11 @@
+import language from '@language';
 import AuthStatus from './AuthStatus.jsx';
 
 export default function Header({ auth }) {
   return (
     <header className="top">
       <h1>
-        Verbes <span style={{ color: 'var(--mute)', fontWeight: 400 }}>· French verb flashcards</span>
+        {language.title + ' '}<span style={{ color: 'var(--mute)', fontWeight: 400 }}>{'· ' + language.tagline}</span>
       </h1>
       <AuthStatus auth={auth} />
     </header>

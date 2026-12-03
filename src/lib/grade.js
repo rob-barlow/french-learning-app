@@ -1,18 +1,20 @@
 // Marking an answer.
 
-import { norm, strip, meanings, dropPronoun } from './text.js';
+import { norm, meanings, dropPronoun } from './text.js';
 
 // Returns 'ok' (exactly right), 'near' (right except for accents), 'bad', or
-// null if nothing was typed.
-export function grade(input, card) {
+// null if nothing was typed. `language` supplies the accent and pronoun rules.
+export function grade(input, card, language) {
   const answer = norm(input);
   if (!answer) return null;
+  const { strip } = language;
+  const withoutPronoun = s => dropPronoun(s, language.pronouns);
 
   if (card.mode === 'conj') {
     const expected = norm(card.expected);
-    const expectedBare = dropPronoun(expected);
+    const expectedBare = withoutPronoun(expected);
     // The pronoun is optional: "je suis" and "suis" both count.
-    const candidates = [answer, dropPronoun(answer)];
+    const candidates = [answer, withoutPronoun(answer)];
     if (candidates.some(c => c === expected || c === expectedBare)) return 'ok';
     if (candidates.some(c => strip(c) === strip(expected) || strip(c) === strip(expectedBare))) return 'near';
     return 'bad';
