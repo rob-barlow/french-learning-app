@@ -1,0 +1,122 @@
+# Italian verbs, most frequent first (the line order IS the rank). Format:
+#   infinitive | English meanings (; or , separated, "(...)" ignored when marking) | example sentence | its English translation
+# Text in (...) is a note and is ignored when marking. After editing run: python tools/verb-data/build.py it
+essere | to be | Mia sorella è medico e vive a Roma. | My sister is a doctor and lives in Rome.
+avere | to have | Ho due fratelli e una sorella. | I have two brothers and a sister.
+fare | to do; to make | Che cosa fai stasera? | What are you doing tonight?
+dire | to say; to tell | Lei dice che arriverà tardi. | She says she will arrive late.
+potere | to be able to; can | Non posso venire alla festa oggi. | I can't come to the party today.
+volere | to want | Voglio un caffè con il latte. | I want a coffee with milk.
+vedere | to see | Vedo un uccello sull'albero. | I see a bird in the tree.
+dare | to give | Ti do un regalo domani. | I'll give you a gift tomorrow.
+sapere | to know (a fact); to know how to | Non so dove sia la stazione. | I don't know where the station is.
+andare | to go | Domani andiamo al mare. | Tomorrow we are going to the seaside.
+venire | to come | Vieni a cena con noi? | Are you coming to dinner with us?
+dovere | to have to; must; to owe | Devi studiare di più per l'esame. | You must study more for the exam.
+stare | to stay; to be (state); to live | Come stai oggi? | How are you today?
+trovare | to find | Non trovo le mie chiavi. | I can't find my keys.
+parlare | to speak; to talk | A casa parliamo italiano. | We speak Italian at home.
+prendere | to take; to get | Prendo un caffè ogni mattina. | I have a coffee every morning.
+mettere | to put; to place | Metti i libri sul tavolo. | Put the books on the table.
+pensare | to think | Penso alle mie vacanze. | I'm thinking about my vacation.
+passare | to pass; to spend (time) | Passiamo l'estate in montagna. | We spend the summer in the mountains.
+portare | to carry; to bring; to wear | Lei porta un cappotto rosso. | She is wearing a red coat.
+lasciare | to leave; to let | Ho lasciato le chiavi sul tavolo. | I left the keys on the table.
+sentire | to hear; to feel | Sento della musica dal piano di sopra. | I hear music from upstairs.
+credere | to believe; to think | Credo che tu abbia ragione. | I think you are right.
+chiedere | to ask | Chiedi al cameriere quanto costa. | Ask the waiter how much it costs.
+rimanere | to remain; to stay | Rimaniamo a casa questa sera. | We are staying home this evening.
+tenere | to hold; to keep | Tieni questo libro per me. | Hold this book for me.
+conoscere | to know (a person or place); to meet | Conosco tuo fratello da anni. | I have known your brother for years.
+vivere | to live | I miei nonni vivono in un piccolo paese. | My grandparents live in a small village.
+capire | to understand | Non capisco questa domanda. | I don't understand this question.
+scrivere | to write | Scrivo una mail al mio capo. | I'm writing an email to my boss.
+diventare | to become | Mio figlio vuole diventare medico. | My son wants to become a doctor.
+tornare | to return; to come back | Torno a casa dopo il lavoro. | I go back home after work.
+leggere | to read | Leggo un libro prima di dormire. | I read a book before sleeping.
+aspettare | to wait; to expect | Aspettiamo l'autobus da dieci minuti. | We have been waiting for the bus for ten minutes.
+chiamare | to call | Ti chiamo domani mattina. | I'll call you tomorrow morning.
+sembrare | to seem; to look like | Sembra che stia per piovere. | It looks like it is going to rain.
+cercare | to look for; to search; to try | Cerco un appartamento in centro. | I'm looking for an apartment downtown.
+perdere | to lose; to miss | Ho perso l'autobus stamattina. | I missed the bus this morning.
+ricordare | to remember; to remind | Ricordi il nome dell'albergo? | Do you remember the name of the hotel?
+cominciare | to begin; to start | Cominciamo la lezione alle nove. | We start the lesson at nine.
+finire | to finish; to end | Abbiamo finito il progetto venerdì. | We finished the project on Friday.
+uscire | to go out; to leave | Usciamo di casa alle sette. | We leave the house at seven.
+entrare | to enter; to go in | Siamo entrati nel museo dalla porta principale. | We entered the museum through the main door.
+giocare | to play (a game) | I bambini giocano in giardino. | The children are playing in the garden.
+arrivare | to arrive | Il treno arriva alle otto. | The train arrives at eight.
+aprire | to open | Apri la finestra, per favore. | Open the window, please.
+seguire | to follow | Segui la strada fino al semaforo. | Follow the road to the traffic light.
+salire | to go up; to climb; to get on | Saliamo sul treno insieme. | We get on the train together.
+scegliere | to choose | Scelgo il vestito blu. | I choose the blue dress.
+correre | to run | Corro nel parco ogni mattina. | I run in the park every morning.
+morire | to die | La pianta è morta per mancanza d'acqua. | The plant died from lack of water.
+nascere | to be born | Mia figlia è nata in primavera. | My daughter was born in spring.
+cadere | to fall | Le foglie cadono in autunno. | The leaves fall in autumn.
+trattare | to treat; to deal with | Il libro tratta della storia di Roma. | The book deals with the history of Rome.
+ricevere | to receive; to get | Abbiamo ricevuto molte lettere ieri. | We received many letters yesterday.
+offrire | to offer | Ti offro il mio aiuto. | I offer you my help.
+rispondere | to answer; to reply | Rispondi alla mia domanda, per favore. | Answer my question, please.
+decidere | to decide | Abbiamo deciso di partire domani. | We decided to leave tomorrow.
+spiegare | to explain | La professoressa spiega la lezione. | The teacher explains the lesson.
+mangiare | to eat | Mangiamo alle due. | We eat at two.
+bere | to drink | Bevo un bicchiere d'acqua. | I drink a glass of water.
+dormire | to sleep | Il bambino dorme già. | The baby is already sleeping.
+partire | to leave; to depart | Il treno parte a mezzanotte. | The train leaves at midnight.
+lavorare | to work | Lavoro in un ufficio qui vicino. | I work in an office near here.
+studiare | to study | Studio spagnolo la sera. | I study Spanish in the evenings.
+amare | to love | Amo la musica classica. | I love classical music.
+aiutare | to help | Mi aiuti con la valigia? | Can you help me with the suitcase?
+usare | to use | Usiamo carta riciclata. | We use recycled paper.
+mostrare | to show | Ti mostro le foto del viaggio. | I'll show you the photos from the trip.
+ascoltare | to listen to | Ascolto la radio al mattino. | I listen to the radio in the morning.
+guardare | to look at; to watch | Guarda questa foto del mio viaggio. | Look at this photo from my trip.
+continuare | to continue; to keep on | Continuo a studiare ogni giorno. | I keep studying every day.
+cambiare | to change | Voglio cambiare lavoro. | I want to change jobs.
+pagare | to pay | Pago il conto con la carta. | I'll pay the bill by card.
+spendere | to spend (money) | Spendiamo troppo per il cibo. | We spend too much on food.
+vendere | to sell | Vendono frutta al mercato. | They sell fruit at the market.
+comprare | to buy | Compro il pane ogni mattina. | I buy bread every morning.
+costruire | to build | Costruiscono una casa vicino al lago. | They are building a house near the lake.
+creare | to create | Lei crea gioielli a mano. | She makes jewelry by hand.
+ottenere | to obtain; to get | Ho ottenuto i biglietti per il concerto. | I got the tickets for the concert.
+permettere | to allow; to permit | Non permettono di fumare qui. | They don't allow smoking here.
+produrre | to produce | Questa fabbrica produce mille auto al mese. | This factory produces a thousand cars a month.
+raggiungere | to reach; to achieve | Non raggiungo lo scaffale più alto. | I can't reach the top shelf.
+vincere | to win | La nostra squadra ha vinto la partita. | Our team won the match.
+domandare | to ask | Domando se c'è un posto libero. | I'm asking if there is a free seat.
+sperare | to hope | Spero che ti piaccia il regalo. | I hope you like the gift.
+immaginare | to imagine | Immagino che tu sia stanco. | I imagine you are tired.
+smettere | to stop; to quit | Smetti di parlare, per favore. | Stop talking, please.
+accettare | to accept | Accettiamo volentieri il tuo invito. | We gladly accept your invitation.
+cantare | to sing | Mio fratello canta molto bene. | My brother sings very well.
+ballare | to dance | Balliamo tutta la notte. | We dance all night.
+camminare | to walk | Cammino per due ore ogni domenica. | I walk for two hours every Sunday.
+viaggiare | to travel | Viaggiamo in Italia ogni estate. | We travel in Italy every summer.
+cucinare | to cook | Mia madre cucina molto bene. | My mother cooks very well.
+pulire | to clean | Pulisco la casa il sabato. | I clean the house on Saturdays.
+preparare | to prepare | Preparo la cena per tutti. | I'm preparing dinner for everyone.
+sognare | to dream | Sogno di fare un lungo viaggio. | I dream of taking a long trip.
+ridere | to laugh | Ridiamo sempre insieme. | We always laugh together.
+temere | to fear | Temo che sia troppo tardi. | I fear it is too late.
+dimenticare | to forget | Non dimenticare le chiavi. | Don't forget your keys.
+balbettare | to stammer; to stutter | Quando è nervoso, balbetta un po'. | When he is nervous, he stammers a little.
+intrigare | to intrigue; to plot | La storia mi intriga molto. | The story intrigues me a lot.
+intervistare | to interview | Domani intervistiamo il nuovo direttore. | Tomorrow we are interviewing the new director.
+associare | to associate | Associo questa canzone alla mia infanzia. | I associate this song with my childhood.
+improvvisare | to improvise | Ho dovuto improvvisare un discorso. | I had to improvise a speech.
+trarre | to draw; to derive | Possiamo trarre molte lezioni da questa storia. | We can draw many lessons from this story.
+sconcertare | to disconcert; to baffle | La sua risposta mi ha sconcertato. | His answer baffled me.
+lusingare | to flatter | Mi lusinga che tu abbia pensato a me. | I'm flattered that you thought of me.
+disobbedire | to disobey | I bambini non devono disobbedire ai genitori. | Children must not disobey their parents.
+elencare | to list | Elenca i tuoi hobby su questo foglio. | List your hobbies on this sheet.
+raddrizzare | to straighten | Raddrizza la schiena quando ti siedi. | Straighten your back when you sit.
+chinare | to lower; to bend | Ha chinato la testa in segno di rispetto. | He bowed his head as a sign of respect.
+persuadere | to persuade | Non riesco a persuaderlo a venire con noi. | I can't persuade him to come with us.
+proseguire | to continue; to go on | Prosegui dritto fino al semaforo. | Keep going straight until the traffic light.
+esigere | to demand; to require | Il professore esige molta attenzione. | The teacher demands a lot of attention.
+massaggiare | to massage | Mi massaggia le spalle quando sono stanco. | He massages my shoulders when I'm tired.
+annuire | to nod; to agree | Ha annuito senza dire una parola. | He nodded without saying a word.
+perseverare | to persevere | Se persevera, otterrà buoni risultati. | If he perseveres, he will get good results.
+gongolare | to gloat; to rejoice | Gongolava per la vittoria della sua squadra. | He was gloating over his team's victory.

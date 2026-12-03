@@ -20,8 +20,8 @@ export default {
   strip: s => stripAccents(s),
   participle: { label: 'participio passato', auxiliary: true },
 
-  tiers: [100],
-  credit: 'Verb order is approximate; conjugations generated with verbecc.',
+  tiers: [100, 500, 1000],
+  credit: 'Verbs ranked by frequency in the Tatoeba corpus. Example sentences: Tatoeba.org contributors, CC BY 2.0 FR (the first 100 verbs are hand-written). Conjugations generated with verbecc.',
 
   verbs,
 };

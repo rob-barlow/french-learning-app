@@ -22,6 +22,8 @@ for (const [code, language] of Object.entries(LANGUAGES)) {
   const { verbs } = language;
   // The French data predates this check and has gaps (e.g. the impersonal "falloir" has null forms).
   const mayHaveGaps = code === 'fr';
+  // Defective verbs have tenses that don't exist (Spanish "soler" has no compound tenses or future).
+  const DEFECTIVE = { fr: [], it: [], es: ['soler'] }[code];
 
   test(`${code}: configuration is complete`, () => {
     assert.equal(language.code, code);
@@ -45,16 +47,19 @@ for (const [code, language] of Object.entries(LANGUAGES)) {
       assert.ok(!names.has(v.verb), `${where}: listed twice`);
       names.add(v.verb);
       assert.match(v.verb, API_VERB_PATTERN, `${where}: the API would reject this verb`);
-      for (const field of ['english', 'example', 'example_en', 'past_participle']) {
+      const defective = DEFECTIVE.includes(v.verb);
+      for (const field of ['english', 'example', 'example_en', ...(defective ? [] : ['past_participle'])]) {
         assert.ok(typeof v[field] === 'string' && v[field].trim(), `${where}: ${field} is empty`);
       }
       assert.ok(meanings(v.english).length > 0, `${where}: english has no usable meaning`);
-      if (language.participle.auxiliary) assert.ok(v.auxiliary, `${where}: auxiliary is missing`);
+      if (language.participle.auxiliary && !defective) assert.ok(v.auxiliary, `${where}: auxiliary is missing`);
+      if (v.source !== undefined) assert.match(v.source, /^tatoeba\.org #\d+/, `${where}: source should name the Tatoeba sentence`);
       for (const { key } of language.tenses) {
         const forms = v.conjugations[key];
         assert.ok(Array.isArray(forms) && forms.length === language.persons.length, `${where}: ${key} needs one form per person`);
         assert.ok(forms.every(f => typeof f === 'string' || (mayHaveGaps && f === null)), `${where}: ${key} forms must be strings`);
-        if (!mayHaveGaps) {
+        const emptyRow = defective && forms.every(f => !f);
+        if (!mayHaveGaps && !emptyRow) {
           assert.ok(forms.every(Boolean), `${where}: ${key} has an empty form`);
           assert.ok(forms.every(f => language.pronouns.test(f)), `${where}: ${key} forms should start with a pronoun: ${forms}`);
         }

@@ -31,7 +31,11 @@ from verbecc import CompleteConjugator  # noqa: E402
 from verbecc.core.defs.types.lang_code import LangCodeISO639_1 as Lang  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-TIER = 100  # every verb in these files belongs to the "top 100" group
+
+
+def tier_for(rank):
+    """Which "Top verbs" group a rank belongs to (the app's tier choices are 100 / 500 / 1000)."""
+    return 100 if rank <= 100 else 500 if rank <= 500 else 1000
 
 # ---------------------------------------------------------------------------------------------
 # Hand-checked corrections to verbecc's output. Add to these when the report shows a bad form.
@@ -42,12 +46,26 @@ TIER = 100  # every verb in these files belongs to the "top 100" group
 PREFERRED_WORD = {
     "veduto/visto": "visto",   # vedere: "ho visto", not the archaic "ho veduto"
     "perdo/perduto": "perso",  # perdere: verbecc's "perdo" is not a participle; the standard one is "perso"
+    "apparito/apparso": "apparso",     # apparire
+    "cociuto/cotto": "cotto",          # cuocere
+    "accedso/acceduto": "acceduto",    # accedere (verbecc's "accedso" is not a word)
+    "cedso/ceduto": "ceduto",          # cedere
+    "decedso/deceduto": "deceduto",    # decedere
+    "concedso/conceduto": "concesso",  # concedere: "concesso" is the usual participle
+    "preveduto/previsto": "previsto",  # prevedere
+    "riveduto/rivisto": "rivisto",     # rivedere
+    "riempiuto/riempito": "riempito",  # riempire
+    "scomparito/scomparso": "scomparso",       # scomparire
+    "sopravvivuto/sopravvissuto": "sopravvissuto",  # sopravvivere
+    "rifa/rifà": "rifà",               # rifare
 }
 
 # Participles verbecc gets wrong (it gives an archaic or non-standard one):
 PARTICIPLE_OVERRIDE = {
     "es": {"comprender": "comprendido", "nacer": "nacido"},
-    "it": {},
+    "it": {  # verbecc gives non-words ("succedso") or a present-tense form ("rifletto")
+        "succedere": "successo", "procedere": "proceduto", "riflettere": "riflettuto",
+    },
 }
 
 # Italian: which auxiliary a verb takes. Where verbecc is wrong, or the verb takes both depending
@@ -57,7 +75,96 @@ AUXILIARY_OVERRIDE = {
     "salire": "essere",    # sono salito (intransitive, as in the example)
     "sembrare": "essere",  # è sembrato
     "passare": "avere",    # ho passato l'estate (transitive, as in the example)
+    "sedere": "essere",    # (mi) sono seduto
+    # more verbs of motion / change of state that are intransitive in everyday use:
+    "sbocciare": "essere",
+    "scadere": "essere",
+    "decedere": "essere",
+    "tramontare": "essere",
+    "appassire": "essere",
+    "crollare": "essere",
+    "collassare": "essere",
+    "svanire": "essere",
+    "impallidire": "essere",
+    "arrossire": "essere",
+    "marcire": "essere",
+    "guarire": "essere",
+    "ricrescere": "essere",
+    "precipitare": "essere",
+    "ricorrere": "essere",
+    "scorrere": "essere",
+    "sfuggire": "essere",
+    "ammalare": "essere",
+    "laureare": "essere",
+    "innamorare": "essere",
+    "sopravvivere": "essere",
+    "ammontare": "essere",
+    "derivare": "essere",
+    "spiacere": "essere",
+    "valere": "essere",
+    # verbs of motion, change of state or existence that verbecc marks "avere" but that take "essere":
+    "piacere": "essere",
+    "riuscire": "essere",
+    "succedere": "essere",
+    "dispiacere": "essere",
+    "mancare": "essere",
+    "restare": "essere",
+    "costare": "essere",
+    "bastare": "essere",
+    "ritornare": "essere",
+    "capitare": "essere",
+    "scappare": "essere",
+    "accadere": "essere",
+    "dipendere": "essere",
+    "scendere": "essere",
+    "scomparire": "essere",
+    "scoppiare": "essere",
+    "esistere": "essere",
+    "impazzire": "essere",
+    "parere": "essere",
+    "fuggire": "essere",
+    "avvenire": "essere",
+    "annegare": "essere",
+    "affondare": "essere",
+    "apparire": "essere",
+    "sorgere": "essere",
+    "ingrassare": "essere",
+    "sparire": "essere",
+    "invecchiare": "essere",
+    "giungere": "essere",
+    "provenire": "essere",
+    "intervenire": "essere",
+    "esplodere": "essere",
+    "consistere": "essere",
+    "svenire": "essere",
+    "divenire": "essere",
+    "risultare": "essere",
 }
+
+# Spanish: the genuinely irregular participles are a small closed set (and their compounds: deshecho,
+# descubierto, compuesto, ...). verbecc often returns an *adjective* instead (despierto, electo, confuso,
+# incluso, harto, ...), so its answer is only trusted if it is regular or ends in one of these.
+ES_IRREGULAR_PARTICIPLE_ENDINGS = (
+    "puesto", "dicho", "hecho", "visto", "vuelto", "muerto", "scrito", "abierto", "cubierto", "roto",
+    "resuelto", "disuelto", "absuelto", "impreso", "frito", "fecho",  # "fecho" = satisfecho
+)
+
+
+def es_participle(infinitive, given):
+    """The Spanish past participle: verbecc's if it is regular or a true irregular, else the regular one."""
+    if given.endswith(("ado", "ido", "ído") + ES_IRREGULAR_PARTICIPLE_ENDINGS):
+        return given
+    stem, ending = infinitive[:-2], infinitive[-2:]
+    if ending == "ar":
+        return stem + "ado"
+    # -er/-ir: "ído" after a, e or o (caer -> caído, reír -> reído); plain "ido" otherwise (incluir -> incluido)
+    return stem + ("ído" if stem[-1] in "aeoáéó" and not stem.endswith(("qu", "gu")) else "ido")
+
+
+# Defective verbs: tenses that don't exist for them are left empty (the app skips them when asking, and
+# the conjugation table shows a dash). "soler" has no compound tenses and no future.
+DEFECTIVE = {"es": {"soler": ("preterito", "perfecto", "futuro")}, "it": {}}
+
 
 # Present-tense forms of the auxiliary, in the app's person order.
 AUXILIARY_FORMS = {
@@ -74,6 +181,7 @@ LANGUAGES = {
         "persons": ["yo", "tú", "él", "nosotros", "vosotros", "ellos"],
         "simple_tenses": {  # app key -> (verbecc mood, verbecc tense)
             "presente": ("indicativo", "presente"),
+            "preterito": ("indicativo", "pretérito-perfecto-simple"),  # hablé
             "imperfecto": ("indicativo", "pretérito-imperfecto"),
             "futuro": ("indicativo", "futuro"),
         },
@@ -100,16 +208,31 @@ LANGUAGES = {
     },
 }
 
-dropped_variants = []  # alternatives that were left out, reported at the end
+word_choices = {}  # "faccio/fo" -> "faccio": every alternative that was resolved, reported at the end
 
 
-def first_variant(text):
+def choose_alternative(word):
+    """One of verbecc's "a/b" alternatives: the first, except where the standard form is known to be another."""
+    if word in PREFERRED_WORD:
+        return PREFERRED_WORD[word]
+    options = word.split("/")
+    # cuocere / muovere / commuovere: the "uo" form is the modern one (cuocerò, not the archaic cocerò),
+    # but not "giuoco" (archaic) over "gioco"
+    for first, other in zip(options, options[1:]):
+        if "uo" in other and "giuo" not in other and other.replace("uo", "o", 1) == first:
+            return other
+    return options[0]
+
+
+def first_variant(text, record=True):
     """verbecc joins alternative/archaic forms with '/': "io faccio/fo". Keep one per word."""
-    words = [PREFERRED_WORD.get(w, w.split("/")[0]) for w in text.split(" ")]
-    result = " ".join(words).strip()
-    if result != text:
-        dropped_variants.append(f"{text}  ->  {result}")
-    return result
+    words = []
+    for w in text.split(" "):
+        chosen = choose_alternative(w)
+        if chosen != w and record:
+            word_choices[w] = chosen
+        words.append(chosen)
+    return " ".join(words).strip()
 
 
 def plain(text):
@@ -119,10 +242,10 @@ def plain(text):
     return re.sub(r"[^a-z0-9ñ ]", " ", text.replace("'", " "))
 
 
-def form_for(entries, pronoun):
+def form_for(entries, pronoun, record=True):
     """The conjugated form for one pronoun, or "" if there is none."""
     matches = [e for e in entries if e.get("pr") == pronoun and e.get("c")]
-    return first_variant(matches[-1]["c"][0]) if matches else ""
+    return first_variant(matches[-1]["c"][0], record) if matches else ""
 
 
 def regular_ar_from_model(conjugator, infinitive):
@@ -145,6 +268,50 @@ def compound_forms(code, persons, auxiliary, participle):
     return forms
 
 
+# Italian verbs that normally take "essere". Any of these that verbecc marked "avere" is printed for review.
+LIKELY_ESSERE = {
+    "andare", "venire", "arrivare", "partire", "tornare", "uscire", "entrare", "salire", "scendere", "cadere",
+    "restare", "rimanere", "stare", "essere", "diventare", "nascere", "morire", "sembrare", "riuscire", "costare",
+    "mancare", "bastare", "succedere", "accadere", "capitare", "scappare", "fuggire", "svenire", "sparire",
+    "scomparire", "apparire", "parere", "piacere", "dispiacere", "crescere", "invecchiare", "impazzire",
+    "ingrassare", "dimagrire", "fiorire", "esistere", "dipendere", "consistere", "emigrare", "ritornare",
+    "giungere", "sorgere", "risultare", "bastare", "mancare", "occorrere", "avvenire", "decadere", "esplodere",
+    "scoppiare", "affondare", "annegare", "evadere", "intervenire", "provenire", "divenire", "ricadere",
+}
+
+
+def print_review(code, review, word_choices):
+    import io, contextlib
+    buffer = io.StringIO()
+    with contextlib.redirect_stdout(buffer):
+        _print_review(code, review, word_choices)
+    text = buffer.getvalue()
+    out = Path(__file__).resolve().parent / "corpus" / "data" / f"review-{code}.txt"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text, encoding="utf-8")
+    print(text)
+    print(f"(review also saved to {out.relative_to(ROOT)})")
+
+
+def _print_review(code, review, word_choices):
+    """What a human should look at after generating: things verbecc is known to get wrong."""
+    # 1. participles that aren't regular -ado/-ido (Spanish) or -ato/-uto/-ito (Italian)
+    regular = ("ado", "ido") if code == "es" else ("ato", "uto", "ito")
+    odd = [f"{v}: {p}" for v, p, _ in review if not p.endswith(regular)]
+    print(f"\nREVIEW 1: {len(odd)} irregular participle(s); check each is the standard modern one:")
+    print("  " + ", ".join(odd))
+    # 2. alternatives verbecc offered where we kept one
+    print(f"\nREVIEW 2: {len(word_choices)} alternative form(s) resolved (offered -> kept); check the kept one is standard:")
+    print("  " + ", ".join(f"{k}->{v}" for k, v in sorted(word_choices.items())))
+    # 3. Italian auxiliaries
+    if code == "it":
+        essere = [v for v, _, a in review if a == "essere"]
+        suspicious = [v for v, _, a in review if a == "avere" and v in LIKELY_ESSERE]
+        print(f"\nREVIEW 3: {len(essere)} verbs take 'essere':")
+        print("  " + ", ".join(essere))
+        print(f"  usually 'essere' but marked 'avere' ({len(suspicious)}): " + ", ".join(suspicious))
+
+
 def main(code):
     spec = LANGUAGES[code]
     conjugator = CompleteConjugator(lang=spec["lang"])
@@ -154,13 +321,16 @@ def main(code):
     lines = [l for l in source.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
 
     verbs, problems, warnings = [], [], []
+    review = []  # (verb, participle, auxiliary) for the checks printed at the end
+    participle_fixes = []  # Spanish participles replaced because verbecc gave an adjective
     seen = set()
     for rank, line in enumerate(lines, start=1):
         parts = [p.strip() for p in line.split(" | ")]
-        if len(parts) != 4:
-            problems.append(f"line {rank}: expected 4 fields separated by ' | ', got {len(parts)}: {line[:60]}")
+        if len(parts) not in (4, 5):
+            problems.append(f"line {rank}: expected 4 or 5 fields separated by ' | ', got {len(parts)}: {line[:60]}")
             continue
-        infinitive, english, example, example_en = parts
+        infinitive, english, example, example_en = parts[:4]
+        example_source = parts[4] if len(parts) == 5 else ""  # set for sentences taken from Tatoeba
         if infinitive in seen:
             problems.append(f"{infinitive}: listed twice")
         seen.add(infinitive)
@@ -180,11 +350,16 @@ def main(code):
 
         mood, tense = spec["participle"]
         participle = PARTICIPLE_OVERRIDE[code].get(infinitive) or first_variant(moods[mood][tense][0]["c"][0])
+        if code == "es":
+            fixed = es_participle(infinitive, participle)
+            if fixed != participle:
+                participle_fixes.append(f"{infinitive}: {participle} -> {fixed}")
+            participle = fixed
 
         # Italian: which auxiliary. verbecc's own first-person passato prossimo says "io sono ..." or "io ho ...".
         auxiliary = None
         if code == "it":
-            first_person = form_for(moods["indicativo"]["passato-prossimo"], "io")
+            first_person = form_for(moods["indicativo"]["passato-prossimo"], "io", record=False)
             auxiliary = "essere" if first_person.startswith("io sono ") else "avere"
             auxiliary = AUXILIARY_OVERRIDE.get(infinitive, auxiliary)
 
@@ -192,31 +367,42 @@ def main(code):
         for key, (mood, tense) in spec["simple_tenses"].items():
             conjugations[key] = [form_for(moods[mood][tense], p) for p in spec["persons"]]
         conjugations[spec["compound_tense"]] = compound_forms(code, spec["persons"], auxiliary, participle)
-        # keep the tenses in teaching order: present, imperfect, compound past, future
-        order = {"es": ["presente", "imperfecto", "perfecto", "futuro"],
+        # keep the tenses in teaching order: present, preterite (Spanish), imperfect, compound past, future
+        order = {"es": ["presente", "preterito", "imperfecto", "perfecto", "futuro"],
                  "it": ["presente", "imperfetto", "passato_prossimo", "futuro_semplice"]}[code]
         conjugations = {k: conjugations[k] for k in order}
+
+        for gap in DEFECTIVE[code].get(infinitive, ()):
+            conjugations[gap] = [""] * len(spec["persons"])
+        if infinitive in DEFECTIVE[code]:
+            participle = ""  # no participle either
 
         for (o_verb, o_key, o_person), o_form in spec["overrides"].items():
             if infinitive == o_verb:
                 conjugations[o_key][o_person] = o_form
         for key, row in conjugations.items():
-            if not all(row):
+            if not all(row) and key not in DEFECTIVE[code].get(infinitive, ()):
                 warnings.append(f"{infinitive}: no {key} form for some person(s): {row}")
 
-        verb = {"rank": rank, "verb": infinitive, "tier": TIER, "english": english,
-                "example": example, "example_en": example_en, "past_participle": participle}
+        verb = {"rank": rank, "verb": infinitive, "tier": tier_for(rank), "english": english,
+                "example": example, "example_en": example_en}
+        if example_source:
+            verb["source"] = example_source
+        verb["past_participle"] = participle
         if auxiliary:
             verb["auxiliary"] = auxiliary
         verb["conjugations"] = conjugations
         verbs.append(verb)
+        review.append((infinitive, participle, auxiliary))
 
-        # Sanity check: the example sentence should contain some form of the verb.
-        words = set(plain(example).split())
-        forms = {w for row in conjugations.values() for f in row for w in plain(f).split()}
-        forms |= {plain(infinitive), plain(participle)}
-        if not words & forms:
-            warnings.append(f"{infinitive}: example doesn't seem to contain a form of the verb: {example}")
+        # Sanity check for hand-written examples: the sentence should contain some form of the verb.
+        # (Tatoeba sentences were matched to their verb by a lemmatizer, so they skip this check.)
+        if not example_source:
+            words = set(plain(example).split())
+            forms = {w for row in conjugations.values() for f in row for w in plain(f).split()}
+            forms |= {plain(infinitive), plain(participle)}
+            if not words & forms:
+                warnings.append(f"{infinitive}: example doesn't seem to contain a form of the verb: {example}")
 
     if problems:
         print("PROBLEMS (nothing written):")
@@ -233,9 +419,10 @@ def main(code):
         encoding="utf-8",
     )
     print(f"{code}: wrote {len(verbs)} verbs to {out.relative_to(ROOT)}")
-    if dropped_variants:
-        print(f"{len(dropped_variants)} alternative form(s) dropped (kept the first):")
-        print("\n".join("  " + v for v in dict.fromkeys(dropped_variants)))
+    if participle_fixes:
+        print(f"\n{len(participle_fixes)} Spanish participle(s) replaced (verbecc gave an adjective, not the participle):")
+        print("  " + ", ".join(participle_fixes))
+    print_review(code, review, word_choices)
     if warnings:
         print(f"{len(warnings)} warning(s) to review:")
         print("\n".join("  " + w for w in warnings))

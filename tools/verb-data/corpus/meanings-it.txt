@@ -1,0 +1,988 @@
+# English meanings for the verbs beyond the 100 hand-written ones.  verb | meanings   ('??' = unsure/junk lemma: skipped)
+piacere | to be pleasing; to like
+riuscire | to succeed; to manage
+provare | to try; to feel; to try on
+succedere | to happen; to succeed
+imparare | to learn
+iniziare | to begin; to start
+suonare | to play (instrument); to ring; to sound
+odiare | to hate
+indossare | to wear; to put on
+nuotare | to swim
+sposare | to marry
+chiudere | to close; to shut
+servire | to serve; to be needed
+uccidere | to kill
+preferire | to prefer
+funzionare | to work; to function
+guidare | to drive; to guide
+visitare | to visit
+piangere | to cry; to weep
+impegnare | to commit; to pledge
+dispiacere | to be sorry; to upset
+incontrare | to meet; to encounter
+piovere | to rain
+mancare | to miss; to lack
+insegnare | to teach
+restare | to stay; to remain
+sedere | to sit
+costare | to cost
+rubare | to steal
+importare | to matter; to import
+mentire | to lie
+nascondere | to hide
+rompere | to break
+fermare | to stop
+lavare | to wash
+fumare | to smoke
+sorprendere | to surprise
+ordinare | to order; to tidy
+occupare | to occupy
+baciare | to kiss
+alzare | to raise; to lift
+sbagliare | to make a mistake; to be wrong
+invitare | to invite
+crescere | to grow
+spaventare | to scare; to frighten
+rendere | to make; to give back
+ferire | to wound; to hurt
+rifiutare | to refuse; to reject
+risolvere | to solve; to resolve
+scoprire | to discover; to find out
+fidare | to trust
+mandare | to send
+divertire | to amuse; to entertain
+controllare | to check; to control
+abituare | to accustom; to get used
+innamorare | to enchant; to fall in love
+pranzare | to have lunch
+promettere | to promise
+sorridere | to smile
+arrestare | to arrest
+bastare | to be enough; to suffice
+riparare | to repair; to fix
+migliorare | to improve
+preoccupare | to worry
+valere | to be worth
+tagliare | to cut
+svegliare | to wake up
+ritornare | to return; to go back
+sparare | to shoot
+prestare | to lend
+ammettere | to admit
+attraversare | to cross
+partecipare | to participate; to take part
+lamentare | to lament; to complain
+contare | to count
+vestire | to dress
+discutere | to discuss; to argue
+considerare | to consider
+saltare | to jump; to skip
+licenziare | to fire; to dismiss
+spegnere | to turn off; to switch off
+addormentare | to put to sleep; to fall asleep
+urlare | to shout; to scream
+appartenere | to belong
+accendere | to turn on; to light
+toccare | to touch
+soddisfare | to satisfy
+colpire | to hit; to strike
+pescare | to fish
+durare | to last
+ignorare | to ignore
+consigliare | to advise; to recommend
+volare | to fly
+meritare | to deserve
+bevere | to drink ??
+annoiare | to bore
+cenare | to have dinner
+scusare | to excuse; to forgive
+salvare | to save; to rescue
+firmare | to sign
+possedere | to own; to possess
+riconoscere | to recognize
+convincere | to convince
+assumere | to hire; to assume
+mantenere | to maintain; to keep
+catturare | to capture; to catch
+tradurre | to translate
+dubitare | to doubt
+negare | to deny
+incolpare | to blame
+trascorrere | to spend (time); to pass
+raccontare | to tell; to narrate
+presentare | to introduce; to present
+scherzare | to joke
+superare | to overcome; to pass
+fallire | to fail
+soffrire | to suffer
+votare | to vote
+aggiungere | to add
+bruciare | to burn
+litigare | to quarrel; to fight
+sospettare | to suspect
+causare | to cause
+richiedere | to request; to require
+annullare | to cancel
+abbandonare | to abandon; to leave
+trasferire | to transfer; to move
+impressionare | to impress
+comportare | to involve; to entail
+fissare | to fix; to stare
+evitare | to avoid
+sprecare | to waste
+raccogliere | to pick up; to collect
+abbassare | to lower
+imbarazzare | to embarrass
+tirare | to pull; to throw
+suggerire | to suggest
+nevicare | to snow
+togliere | to remove; to take off
+sciare | to ski
+pregare | to pray; to beg
+capitare | to happen; to occur
+assomigliare | to resemble; to look like
+realizzare | to achieve; to realize
+intendere | to intend; to mean
+accusare | to accuse
+parcheggiare | to park
+rispettare | to respect
+festeggiare | to celebrate
+scappare | to escape; to run away
+assonnare | to make sleepy ??
+salutare | to greet; to say hello
+sopravvivere | to survive
+bloccare | to block
+punire | to punish
+fingere | to pretend
+abitare | to live; to reside
+infastidire | to annoy; to bother
+attaccare | to attack; to attach
+condividere | to share
+disturbare | to disturb
+accadere | to happen
+ringraziare | to thank
+mordere | to bite
+lanciare | to throw; to launch
+abbracciare | to hug; to embrace
+dipendere | to depend
+proteggere | to protect
+scendere | to go down; to get off
+confondere | to confuse
+stancare | to tire
+piantare | to plant
+scomparire | to disappear
+dirigere | to direct; to lead
+dipingere | to paint
+coinvolgere | to involve
+interessare | to interest
+notare | to notice
+distruggere | to destroy
+apprezzare | to appreciate
+deprimere | to depress
+combattere | to fight
+gestire | to manage; to handle
+scommettere | to bet
+divorziare | to divorce
+perdonare | to forgive
+deludere | to disappoint
+bisognare | to be necessary; to need
+significare | to mean
+ingannare | to deceive; to trick
+desiderare | to desire; to wish
+abbaiare | to bark
+sopportare | to bear; to stand
+unire | to unite; to join
+emozionare | to move; to thrill
+acconsentire | to consent; to agree
+peggiorare | to worsen
+rovinare | to ruin
+risparmiare | to save (money); to spare
+osservare | to observe; to watch
+battere | to beat; to hit
+riposare | to rest
+ammirare | to admire
+pitturare | to paint
+guadagnare | to earn; to gain
+restituire | to return; to give back
+commettere | to commit
+adottare | to adopt
+contenere | to contain
+aumentare | to increase
+scoppiare | to burst; to explode
+girare | to turn; to spin
+infrangere | to break; to shatter
+avvicinare | to bring closer; to approach
+versare | to pour
+approvare | to approve
+telefonare | to phone; to call
+fornire | to supply; to provide
+inventare | to invent
+affrontare | to face; to tackle
+disegnare | to draw; to design
+esistere | to exist
+organizzare | to organize
+sollevare | to lift; to raise
+scordare | to forget
+impazzire | to go crazy
+disporre | to arrange; to dispose
+lottare | to struggle; to fight
+bagnare | to wet
+avvertire | to warn; to notice
+scambiare | to exchange; to swap
+eleggere | to elect
+consegnare | to deliver; to hand over
+respirare | to breathe
+minacciare | to threaten
+spingere | to push
+trasportare | to transport
+pesare | to weigh
+coprire | to cover
+agire | to act
+informare | to inform
+tradire | to betray
+imbrogliare | to cheat; to deceive
+confessare | to confess
+pianificare | to plan
+prevedere | to foresee; to predict
+rimandare | to postpone; to send back
+interrompere | to interrupt
+assicurare | to assure; to insure
+rimpiangere | to regret; to miss
+distinguere | to distinguish
+muovere | to move
+contattare | to contact
+correggere | to correct
+rifare | to redo; to remake
+lascare | to leave ??
+rallentare | to slow down
+riprendere | to resume; to take back
+annaffiare | to water
+impedire | to prevent; to hinder
+esagerare | to exaggerate
+cacciare | to hunt; to chase away
+dichiarare | to declare
+effettuare | to carry out; to make
+abbattere | to knock down; to shoot down
+tendere | to tend; to stretch
+riguardare | to concern; to regard
+pubblicare | to publish
+ammalare | to fall ill; to make sick
+avvisare | to notify; to warn
+dimostrare | to show; to demonstrate
+strappare | to tear; to rip
+scavare | to dig
+giudicare | to judge
+dividere | to divide; to share
+mollare | to let go; to quit
+adorare | to adore; to worship
+tremare | to tremble; to shake
+ripetere | to repeat
+spostare | to move; to shift
+laureare | to graduate; to confer a degree
+sospendere | to suspend
+richiamare | to call back; to recall
+coltivare | to grow; to cultivate
+utilizzare | to use; to utilize
+reagire | to react
+investire | to invest
+ridurre | to reduce
+sanguinare | to bleed
+sdraiare | to lie down; to lay down
+frustrare | to frustrate
+rivelare | to reveal
+avverare | to come true; to fulfil
+contribuire | to contribute
+rilassare | to relax
+avvelenare | to poison
+ubriacare | to get drunk; to intoxicate
+turbare | to disturb; to upset
+insultare | to insult
+irritare | to irritate
+rovesciare | to spill; to overturn
+accompagnare | to accompany; to go with
+distare | to be distant
+bollire | to boil
+scalare | to climb; to scale
+esitare | to hesitate
+compiere | to complete; to carry out
+proibire | to forbid; to prohibit
+confermare | to confirm
+gridare | to shout; to yell
+affascinare | to fascinate; to charm
+tentare | to try; to attempt
+esaminare | to examine
+parere | to seem; to appear
+fuggire | to flee; to escape
+allenare | to train; to coach
+intrappolare | to trap
+interferire | to interfere
+noleggiare | to rent; to hire
+completare | to complete
+indicare | to indicate; to point out
+pronunciare | to pronounce
+seppellire | to bury
+frequentare | to attend; to frequent
+rilasciare | to release; to issue
+decorare | to decorate
+avvenire | to happen; to occur
+premere | to press
+annegare | to drown
+sostenere | to support; to maintain
+obbedire | to obey
+scioccare | to shock
+pelare | to peel; to pluck
+progettare | to design; to plan
+danneggiare | to damage
+situare | to locate; to situate
+incoraggiare | to encourage
+includere | to include
+buttare | to throw; to throw away
+sconfiggere | to defeat
+complicare | to complicate
+cedere | to give in; to yield
+sudare | to sweat
+applicare | to apply
+dedicare | to dedicate
+registrare | to record; to register
+circondare | to surround
+condannare | to condemn; to sentence
+pugnalare | to stab
+consultare | to consult
+annunciare | to announce
+prenotare | to book; to reserve
+augurare | to wish
+sostituire | to replace; to substitute
+mescolare | to mix; to stir
+vomitare | to vomit; to throw up
+stirare | to iron
+segnare | to mark; to score
+destinare | to destine; to assign
+assassinare | to murder; to assassinate
+sbadigliare | to yawn
+passeggiare | to stroll; to walk
+scorrere | to flow; to scroll
+appoggiare | to lean; to support
+soffiare | to blow
+esprimere | to express
+fidanzare | to get engaged; to betroth
+separare | to separate
+collezionare | to collect
+rivedere | to see again; to review
+rinunciare | to give up; to renounce
+scivolare | to slip; to slide
+affondare | to sink
+scoraggiare | to discourage
+picchiare | to beat; to hit
+affilare | to sharpen
+riportare | to bring back; to report
+spedire | to send; to ship
+rischiare | to risk
+descrivere | to describe
+applaudire | to applaud; to clap
+apparire | to appear
+insistere | to insist
+affollare | to crowd
+agitare | to shake; to agitate
+scaricare | to unload; to download
+disgustare | to disgust
+obbligare | to oblige; to force
+indovinare | to guess
+gettare | to throw; to cast
+criticare | to criticize
+investigare | to investigate
+decollare | to take off
+paragonare | to compare
+impiegare | to employ; to use
+diffondere | to spread
+rapinare | to rob
+congelare | to freeze
+imparentare | to become related ??
+sorseggiare | to sip
+sorgere | to rise; to arise
+donare | to donate; to give
+eseguire | to carry out; to perform
+infestare | to infest
+inviare | to send
+mungere | to milk
+caricare | to load; to charge
+sconvolgere | to upset; to shock
+calmare | to calm
+scadere | to expire; to decline
+imitare | to imitate
+sciogliere | to melt; to untie
+trattenere | to hold back; to retain
+condurre | to lead; to conduct
+sbarazzare | to clear out; to get rid of ??
+inserire | to insert
+tossire | to cough
+resistere | to resist
+difendere | to defend
+assaggiare | to taste; to try
+ricoprire | to cover; to hold (office)
+armare | to arm
+terrorizzare | to terrorize
+costringere | to force; to compel
+adattare | to adapt
+ingrassare | to gain weight; to fatten
+sparire | to vanish; to disappear
+bussare | to knock
+appendere | to hang
+riprovare | to try again
+annotare | to note down
+afferrare | to grab; to seize
+citare | to quote; to cite
+legare | to tie; to bind
+scattare | to snap; to spring
+forzare | to force
+giurare | to swear
+cogliere | to pick; to catch
+offendere | to offend
+starare | to adjust; to calibrate ??
+concentrare | to concentrate
+masticare | to chew
+scontare | to discount; to serve (a sentence)
+piegare | to fold; to bend
+inseguire | to chase; to pursue
+cuocere | to cook; to bake
+promuovere | to promote
+comporre | to compose; to dial
+atterrare | to land
+addestrare | to train
+esaurire | to exhaust; to use up
+sviluppare | to develop
+affermare | to state; to assert
+fondare | to found; to establish
+cancellare | to delete; to erase
+sbucciare | to peel
+schiacciare | to crush; to squash
+formare | to form
+liberare | to free; to release
+influenzare | to influence
+allacciare | to fasten; to tie
+trasformare | to transform
+compilare | to fill in; to compile
+tingere | to dye
+calciare | to kick
+innervosire | to irritate; to make nervous
+limitare | to limit
+sfidare | to challenge; to defy
+installare | to install
+collegare | to connect; to link
+pattinare | to skate
+rapire | to kidnap
+invecchiare | to age; to grow old
+interrogare | to question; to interrogate
+misurare | to measure
+devastare | to devastate
+cliccare | to click
+acquistare | to buy; to purchase
+sbocciare | to bloom
+annusare | to smell; to sniff
+riscaldare | to heat; to warm up
+disperare | to despair
+imprecare | to curse; to swear
+fischiare | to whistle
+riservare | to reserve
+indignare | to outrage; to anger
+concludere | to conclude; to finish
+nominare | to name; to appoint
+riferire | to report; to relate
+comunicare | to communicate
+rasare | to shave
+qualificare | to qualify
+disoccupare | to leave unemployed ??
+decedere | to die; to pass away
+raffreddare | to cool; to chill
+arrampicare | to climb
+imbucare | to post; to mail
+recuperare | to recover; to retrieve
+ritirare | to withdraw; to pick up
+disorganizzare | to disorganize ??
+odorare | to smell
+tollerare | to tolerate
+protestare | to protest
+curare | to treat; to take care of
+deporre | to put down; to testify
+bocciare | to fail; to reject
+menzionare | to mention
+calare | to lower; to drop
+supportare | to support
+russare | to snore
+beccare | to peck; to catch
+chiacchierare | to chat
+aggiornare | to update
+crollare | to collapse
+garantire | to guarantee
+ridare | to give back
+violare | to violate
+sbattere | to slam; to bang
+stupire | to amaze; to astonish
+torturare | to torture
+giungere | to arrive; to reach
+comprendere | to understand; to include
+avviare | to start; to begin
+inciampare | to trip; to stumble
+zoppicare | to limp
+balbettare | to stammer; to stutter
+sussurrare | to whisper
+soffocare | to suffocate; to choke
+viziare | to spoil
+bluffare | to bluff
+segnalare | to signal; to report
+terminare | to end; to finish
+diminuire | to decrease; to reduce
+schiarire | to lighten; to clear
+giustificare | to justify
+consumare | to consume; to wear out
+badare | to look after; to mind
+assorbire | to absorb
+affettare | to slice
+sottovalutare | to underestimate
+esplorare | to explore
+riavviare | to restart
+svuotare | to empty
+ricattare | to blackmail
+incrociare | to cross; to meet
+allungare | to lengthen; to stretch
+provenire | to come from
+attribuire | to attribute; to assign
+detestare | to detest
+riscrivere | to rewrite
+drogare | to drug
+spiacere | to be sorry; to regret
+denunciare | to report; to denounce
+umiliare | to humiliate
+lucidare | to polish
+riavere | to get back; to have again
+affittare | to rent; to lease
+temperare | to sharpen; to temper
+padroneggiare | to master
+indirizzare | to address; to direct
+ingelosire | to make jealous; to get jealous
+compiacere | to please; to gratify
+collaborare | to collaborate
+rappresentare | to represent
+opporre | to oppose
+sistemare | to arrange; to fix
+spiare | to spy
+sfuggire | to escape; to slip away
+vietare | to forbid; to ban
+identificare | to identify
+abbinare | to match; to pair
+ingoiare | to swallow
+porre | to put; to place
+avanzare | to advance; to be left over
+friggere | to fry
+puzzare | to stink
+asciugare | to dry
+sbrigare | to hurry; to deal with
+smarrire | to lose; to mislay
+privare | to deprive
+arruolare | to enlist; to recruit
+vantare | to boast; to praise
+spezzare | to break; to snap
+seccare | to dry; to annoy
+rivolgere | to address; to turn
+leccare | to lick
+eliminare | to eliminate; to remove
+bacare | to rot; to decay ??
+governare | to govern
+esporre | to expose; to display
+ereditare | to inherit
+respingere | to reject; to repel
+appropriare | to appropriate ??
+rinnovare | to renew
+ossessionare | to obsess; to haunt
+tramontare | to set (sun); to fade
+ripagare | to repay
+negoziare | to negotiate
+alleviare | to alleviate; to relieve
+approfittare | to take advantage
+starnutire | to sneeze
+radere | to shave; to raze
+ammazzare | to kill
+procedere | to proceed
+distribuire | to distribute
+accordare | to grant; to tune
+osare | to dare
+trascurare | to neglect
+rimettere | to put back; to vomit
+subire | to suffer; to undergo
+ridacchiare | to giggle; to chuckle
+stordire | to stun; to daze
+obiettare | to object
+testimoniare | to testify; to witness
+accedere | to access; to enter
+illuminare | to illuminate; to light up
+commentare | to comment
+cooperare | to cooperate
+convertire | to convert
+prevenire | to prevent; to anticipate
+accumulare | to accumulate
+recitare | to act; to recite
+basare | to base
+attirare | to attract
+collassare | to collapse
+intrigare | to intrigue
+affamare | to starve
+tacere | to be silent; to keep quiet
+raddoppiare | to double
+competere | to compete
+copiare | to copy
+voltare | to turn
+valutare | to evaluate; to assess
+praticare | to practice
+cucire | to sew
+sacrificare | to sacrifice
+memorizzare | to memorize; to store
+spogliare | to undress; to strip
+prudere | to itch
+intervistare | to interview
+riflettere | to reflect; to think
+stampare | to print
+puntare | to aim; to point
+galleggiare | to float
+stringere | to squeeze; to tighten
+predire | to predict
+escludere | to exclude
+ubbidire | to obey
+esercitare | to exercise; to practice
+intervenire | to intervene
+singhiozzare | to sob; to hiccup
+sventolare | to wave
+esplodere | to explode
+ghiacciare | to freeze
+ristrutturare | to renovate; to restructure
+consolare | to console; to comfort
+fraintendere | to misunderstand
+modificare | to modify; to change
+amputare | to amputate
+inondare | to flood
+concordare | to agree; to arrange
+accogliere | to welcome; to receive
+assistere | to assist; to attend
+incartare | to wrap
+ammontare | to amount; to total
+assegnare | to assign; to award
+determinare | to determine
+svolgere | to carry out; to unroll
+consistere | to consist
+inchinare | to bow; to incline
+canticchiare | to hum
+sbalordire | to amaze; to stun
+schiaffeggiare | to slap
+giustiziare | to execute
+spazzare | to sweep
+generare | to generate
+analizzare | to analyze
+commuovere | to move; to touch
+corrompere | to corrupt; to bribe
+indagare | to investigate; to inquire
+allontanare | to send away; to move away
+ideare | to devise; to conceive
+arrossire | to blush
+borbottare | to mutter; to mumble
+schiantare | to crash; to smash
+abusare | to abuse; to misuse
+incuriosire | to make curious; to intrigue
+paralizzare | to paralyze
+provocare | to provoke; to cause
+rimproverare | to scold; to reproach
+cremare | to cremate
+evacuare | to evacuate
+sedare | to calm; to quell
+autorizzare | to authorize
+proporre | to propose; to suggest
+scollegare | to disconnect
+succhiare | to suck
+verificare | to verify; to check
+regalare | to give (a gift); to present
+spazzolare | to brush
+origliare | to eavesdrop
+procrastinare | to procrastinate
+concedere | to grant; to allow
+appassire | to wilt; to wither
+variare | to vary; to change
+trasmettere | to transmit; to broadcast
+derivare | to derive; to stem
+abolire | to abolish
+ruttare | to burp
+meditare | to meditate; to ponder
+svenire | to faint
+cavalcare | to ride
+impiccare | to hang
+graffiare | to scratch
+vibrare | to vibrate
+apparecchiare | to set (the table); to prepare
+ricaricare | to recharge; to reload
+disprezzare | to despise; to scorn
+sommare | to add up; to sum
+estrarre | to extract; to pull out
+staccare | to detach; to unplug
+reggere | to hold; to support
+motivare | to motivate
+divenire | to become
+celebrare | to celebrate
+associare | to associate
+sonnecchiare | to doze; to nap
+invidiare | to envy
+strizzare | to squeeze; to wring
+dotare | to equip; to endow
+assetare | to make thirsty ??
+marinare | to marinate; to skip (school)
+ringhiare | to growl; to snarl
+nutrire | to feed; to nourish
+rammaricare | to regret; to be sorry ??
+salare | to salt
+sfrattare | to evict
+saporire | to flavor; to season ??
+corrispondere | to correspond; to match
+inquinare | to pollute
+digitare | to type; to key in
+alcolizzare | to turn into an alcoholic ??
+attendere | to wait; to await
+grattare | to scratch; to grate
+ragionare | to reason; to think
+interpretare | to interpret; to play (a role)
+confinare | to border; to confine
+definire | to define
+ricercare | to research; to seek
+rinviare | to postpone; to send back
+persuadere | to persuade
+illustrare | to illustrate
+somigliare | to resemble
+chiarire | to clarify; to clear up
+guarire | to heal; to recover
+bandire | to ban; to announce
+riunire | to gather; to reunite
+risultare | to result; to turn out
+gemere | to groan; to moan
+improvvisare | to improvise
+precipitare | to plunge; to rush
+selezionare | to select
+raccomandare | to recommend
+montare | to assemble; to mount
+posare | to put down; to pose
+trarre | to draw; to derive
+gradire | to appreciate; to like
+rimuovere | to remove
+apprendere | to learn
+stabilire | to establish; to set
+dimettere | to dismiss; to discharge
+multare | to fine
+incastrare | to fit; to jam
+ansimare | to pant; to gasp
+onorare | to honor
+infangare | to muddy; to smear
+pietrificare | to petrify
+ululare | to howl
+convocare | to summon; to convene
+navigare | to sail; to navigate
+confiscare | to confiscate
+scottare | to scald; to burn
+imprigionare | to imprison
+potare | to prune
+indolenzire | to make sore; to numb
+conquistare | to conquer; to win
+tessere | to weave
+decifrare | to decipher
+conservare | to keep; to preserve
+brillare | to shine; to sparkle
+esonerare | to exempt
+educare | to educate; to raise
+riciclare | to recycle
+trascinare | to drag
+programmare | to program; to schedule
+cerchiare | to circle; to ring
+grigliare | to grill
+infettare | to infect
+accontentare | to satisfy; to please
+spalare | to shovel
+confortare | to comfort
+bombardare | to bomb
+impilare | to stack; to pile up
+slacciare | to unfasten; to undo
+seminare | to sow; to plant
+depilare | to wax; to remove hair
+lampeggiare | to flash; to flicker
+moderare | to moderate
+innaffiare | to water
+rimpiazzare | to replace
+spegnare | to turn off ??
+anticipare | to anticipate; to advance
+ardere | to burn
+risalire | to go back up; to date back
+ridire | to say again; to repeat
+sfruttare | to exploit; to make use of
+soggiornare | to stay; to sojourn
+disarmare | to disarm
+intontire | to stun; to daze
+chinare | to bend; to lower
+ricominciare | to start again
+ricostruire | to rebuild
+nauseare | to nauseate; to disgust
+pettinare | to comb
+mirare | to aim
+sperimentare | to experiment; to test
+accertare | to ascertain; to verify
+marcire | to rot
+abbonare | to subscribe
+confrontare | to compare; to confront
+porgere | to hand; to offer
+affidare | to entrust
+scaldare | to heat; to warm
+specializzare | to specialize
+riempiere | to fill
+tifare | to cheer; to support (a team)
+sconcertare | to disconcert; to baffle
+piagnucolare | to whimper; to whine
+traslocare | to move (house)
+lusingare | to flatter
+sputare | to spit
+svanire | to vanish; to fade
+impallidire | to turn pale
+soleggiare | to sun; to bathe in sunlight ??
+movimentare | to liven up; to move
+infuriare | to infuriate; to rage
+aggredire | to attack; to assault
+assalire | to assault; to attack
+supplicare | to beg; to implore
+errare | to wander; to err
+istruire | to instruct; to teach
+spettare | to be due; to be up to
+ritrovare | to find again; to recover
+correlare | to correlate
+disobbedire | to disobey
+elencare | to list
+tormentare | to torment
+assolvere | to acquit; to fulfill
+venare | to vein; to streak ??
+sofisticare | to adulterate; to quibble ??
+salpare | to set sail
+sbirciare | to peek; to peep
+impaurire | to frighten; to scare
+riprodurre | to reproduce
+insospettire | to make suspicious
+sopravvalutare | to overestimate
+arricchire | to enrich
+arrugginire | to rust
+splendere | to shine
+estendere | to extend; to stretch
+commerciare | to trade
+ridicolizzare | to ridicule
+raddrizzare | to straighten
+sciacquare | to rinse
+disinteressare | to lose interest ??
+fulminare | to strike (lightning); to electrocute
+sbavare | to drool; to smudge
+accecare | to blind
+disfare | to undo; to unpack
+esaudire | to grant; to fulfill
+strangolare | to strangle
+affacciare | to look out; to show
+ricrescere | to grow back
+ripulire | to clean up
+tergiversare | to dither; to stall
+cessare | to cease; to stop
+calcolare | to calculate
+convenire | to be convenient; to agree
+consentire | to allow; to consent
+operare | to operate; to work
+minimizzare | to minimize
+imporre | to impose
+spalmare | to spread
+diagnosticare | to diagnose
+classificare | to classify
+invadere | to invade
+regolare | to adjust; to regulate
+ricorrere | to resort; to recur
+dicere | to say ??
+diplomare | to graduate; to award a diploma
+differire | to differ; to postpone
+sospirare | to sigh
+filmare | to film
+accelerare | to accelerate; to speed up
+truccare | to make up; to rig
+detenere | to hold; to detain
+scolare | to drain
+sotterrare | to bury
+ritardare | to delay; to be late
+appassionare | to fascinate; to thrill
+travestire | to disguise
+implicare | to imply; to involve
+vagare | to wander
+massaggiare | to massage
+stendere | to spread; to hang out
+demolire | to demolish
+esportare | to export
+compensare | to compensate
+gareggiare | to compete
+proseguire | to continue; to go on
+stimare | to estimate; to respect
+allentare | to loosen; to slacken
+percepire | to perceive
+esigere | to demand; to require
+estinguere | to extinguish
+annuire | to nod; to agree
+gongolare | to gloat; to rejoice
+sfrecciare | to dash; to zoom
+frenare | to brake
+serrare | to tighten; to clench
+astenere | to abstain
+derubare | to rob
+assemblare | to assemble
+svitare | to unscrew
+perseverare | to persevere
+prosciugare | to dry up; to drain
+ispirare | to inspire
+inorridire | to horrify; to be horrified
+rinfrescare | to refresh; to cool
+scalciare | to kick
+stonare | to be out of tune
+deportare | to deport
+vendicare | to avenge
+flirtare | to flirt
+disorientare | to disorient
+disattivare | to deactivate
+ipnotizzare | to hypnotize
+impostare | to set up; to adjust
+fabbricare | to manufacture; to build
+stuzzicare | to tease; to tempt
+campeggiare | to camp
+colare | to drain; to drip
+smussare | to blunt; to soften
+rassicurare | to reassure
+sorvegliare | to watch over; to supervise
+allarmare | to alarm
+digerire | to digest
+slogare | to dislocate
+speculare | to speculate
+lievitare | to rise; to leaven
+perseguitare | to persecute
+stressare | to stress
+divorare | to devour
+macchiare | to stain
+ricompensare | to reward
+impacchettare | to pack; to wrap
+tuffare | to dive
+bucare | to pierce; to puncture
+gelare | to freeze
+spuntare | to appear; to trim
+intasare | to clog
+allevare | to raise; to breed
+scartare | to discard; to unwrap
+fiorire | to bloom
+riaprire | to reopen
+falsificare | to forge; to falsify
+espandere | to expand
+socializzare | to socialize
+isolare | to isolate
+omettere | to omit
+emettere | to emit; to issue
+compire | to complete; to carry out
+intrecciare | to weave; to braid
+apportare | to bring; to contribute
+individuare | to identify; to locate
+esibire | to show; to exhibit
+allattare | to breastfeed

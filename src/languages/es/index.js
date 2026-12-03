@@ -12,8 +12,11 @@ export default {
   persons: ['yo', 'tú', 'él/ella', 'nosotros', 'vosotros', 'ellos/ellas'],
   tenses: [
     { key: 'presente', label: 'presente' },
+    // simple past: "hablé"
+    { key: 'preterito', label: 'pretérito indefinido (preterite)' },
     { key: 'imperfecto', label: 'imperfecto' },
-    { key: 'perfecto', label: 'pretérito perfecto' },
+    // present perfect: "he hablado". (Not the preterite above.)
+    { key: 'perfecto', label: 'pretérito perfecto (present perfect)' },
     { key: 'futuro', label: 'futuro simple' },
   ],
   pronouns: /^(yo|tú|él|ella|usted|nosotros|nosotras|vosotros|vosotras|ellos|ellas|ustedes)\s*/,
@@ -21,8 +24,8 @@ export default {
   strip: s => stripAccents(s, 'ñ'),
   participle: { label: 'participio', auxiliary: false }, // always conjugated with "haber"
 
-  tiers: [100],
-  credit: 'Verb order is approximate; conjugations generated with verbecc.',
+  tiers: [100, 500, 1000],
+  credit: 'Verbs ranked by frequency in the Tatoeba corpus. Example sentences: Tatoeba.org contributors, CC BY 2.0 FR (the first 100 verbs are hand-written). Conjugations generated with verbecc.',
 
   verbs,
 };

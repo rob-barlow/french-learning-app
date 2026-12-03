@@ -59,7 +59,7 @@ Then sign in on `http://localhost:8788`. The cookie is set for `localhost`, so i
 Each language is a folder in `src/languages/` with its configuration and verb data; a build picks
 one (`VITE_LANG=fr|it|es`, default `fr`) and bundles only that. See
 [src/languages/README.md](src/languages/README.md). Italian and Spanish data is generated, see
-[tools/verb-data/README.md](tools/verb-data/README.md) (the verbs are the top 100 for now).
+[tools/verb-data/README.md](tools/verb-data/README.md) (1000 verbs each, like French).
 
 Each site deploys separately: `wrangler.jsonc` is French, `wrangler.it.jsonc` and `wrangler.es.jsonc`
 the others (`npx wrangler deploy -c wrangler.it.jsonc`). Before a new site can sign people in, its host
@@ -96,5 +96,6 @@ Verb data lives with each language: `src/languages/<code>/verbs.js`. The shape i
 [src/languages/README.md](src/languages/README.md); `npm test` checks every language's data against it.
 
 - **French**: ranks come from Lexique 3.83 (CC BY-SA); top 1000 verbs.
-- **Italian and Spanish**: the top 100, written and generated with the tools in `tools/verb-data/`.
-  The example sentences and the frequency order have **not** been reviewed by a native speaker.
+- **Italian and Spanish**: the top 1000, ranked by frequency in the Tatoeba corpus; conjugations generated
+  with the tools in `tools/verb-data/`. Example sentences come from Tatoeba.org (CC BY 2.0 FR) except the
+  first 100 verbs, which were written by hand. **None of it has been reviewed by a native speaker.**

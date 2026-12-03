@@ -36,7 +36,11 @@ export default function Feedback({ card, grade }) {
             <tr>
               <td>{language.participle.label}</td>
               <td>
-                {language.participle.auxiliary ? `${v.past_participle} (aux. ${v.auxiliary})` : v.past_participle}
+                {!v.past_participle
+                  ? '—' /* a defective verb with no participle */
+                  : language.participle.auxiliary
+                    ? `${v.past_participle} (aux. ${v.auxiliary})`
+                    : v.past_participle}
               </td>
             </tr>
           </tbody>

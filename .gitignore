@@ -7,3 +7,4 @@ dist-it
 dist-es
 verbecc.log
 __pycache__
+tools/verb-data/corpus/data/

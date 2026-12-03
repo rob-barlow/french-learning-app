@@ -40,6 +40,7 @@ To add a language: copy a folder, change the config, provide `verbs.js`, then ad
   english: 'to be',              // comma/semicolon separated meanings; "(...)" is ignored when marking
   example: 'Nous sommes ...',    // example sentence in the language
   example_en: 'We are ...',      // its English translation
+  source: 'tatoeba.org #1 (a) & #2 (b)',  // optional: where the example sentence came from
   past_participle: 'été',
   auxiliary: 'avoir',            // only if the language's `participle.auxiliary` is true
   conjugations: {                // one array of 6 forms per tense `key`, ordered like `persons`
