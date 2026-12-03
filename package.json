@@ -1,9 +1,9 @@
 {
-  "name": "french-learning-app",
+  "name": "language-learning-apps",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Verbes — French verb flashcards",
+  "description": "A collection of language learning apps built with React and Vite.",
   "scripts": {
     "dev": "vite --port 8788 --host",
     "dev:it": "cross-env VITE_LANG=it vite --port 8790 --host",
