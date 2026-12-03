@@ -1,0 +1,111 @@
+// Run with: npm test   (Node's built-in test runner, no extra dependencies)
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { norm, strip, meanings, dropPronoun } from '../src/lib/text.js';
+import { grade, expectedText, feedbackFor, isCorrect } from '../src/lib/grade.js';
+import { inPool, drawFromDeck } from '../src/lib/deck.js';
+import { makeCard, describeCard } from '../src/lib/card.js';
+
+const ETRE = {
+  rank: 1, verb: 'être', english: 'to be, to exist (somewhere)',
+  conjugations: {
+    present: ['je suis', 'tu es', 'il est', 'nous sommes', 'vous êtes', 'ils sont'],
+    imparfait: ['j’étais', 'tu étais', '', '', '', ''],
+    passe_compose: ['', '', '', '', '', ''],
+    futur_simple: ['je serai', '', '', '', '', ''],
+  },
+};
+const meaningCard = (dir = 'fr-en') => makeCard(ETRE, { mode: 'meaning', dir }, 1);
+
+test('text helpers', () => {
+  assert.equal(strip('été à la fête'), 'ete a la fete');
+  assert.equal(norm('  J’ÉTAIS   là '), "j'étais là");
+  assert.deepEqual(meanings('to be, to exist (somewhere); to stay'), ['be', 'exist', 'stay']);
+  assert.equal(dropPronoun("j'étais"), 'étais');
+  assert.equal(dropPronoun('nous sommes'), 'sommes');
+});
+
+test('grading: French → English', () => {
+  const card = meaningCard('fr-en');
+  assert.equal(grade('to be', card), 'ok');
+  assert.equal(grade('exist', card), 'ok'); // any listed meaning, "to" optional, brackets ignored
+  assert.equal(grade('banana', card), 'bad');
+  assert.equal(grade('   ', card), null); // nothing typed
+});
+
+test('grading: English → French allows missing accents as "near"', () => {
+  const card = meaningCard('en-fr');
+  assert.equal(grade('être', card), 'ok');
+  assert.equal(grade('etre', card), 'near');
+  assert.equal(grade('avoir', card), 'bad');
+});
+
+test('grading: conjugation makes the pronoun optional', () => {
+  const card = { ...meaningCard(), mode: 'conj', expected: 'nous sommes' };
+  assert.equal(grade('nous sommes', card), 'ok');
+  assert.equal(grade('sommes', card), 'ok');
+  const accented = { ...card, expected: 'vous êtes' };
+  assert.equal(grade('vous etes', accented), 'near');
+  assert.equal(grade('vous serez', accented), 'bad');
+});
+
+test('feedback labels; "skip" is shown in the "bad" colour', () => {
+  assert.deepEqual(feedbackFor('ok'), { label: 'Correct!', tone: 'ok' });
+  assert.deepEqual(feedbackFor('skip'), { label: 'The answer is', tone: 'bad' });
+  assert.equal(expectedText(meaningCard('fr-en')), ETRE.english);
+  assert.equal(expectedText(meaningCard('en-fr')), 'être');
+});
+
+test('isCorrect: near misses count, wrong answers and "I don\'t know" do not', () => {
+  assert.equal(isCorrect('ok'), true);
+  assert.equal(isCorrect('near'), true);
+  assert.equal(isCorrect('bad'), false);
+  assert.equal(isCorrect('skip'), false);
+});
+
+test('inPool: tier limit, pile filter, and "not mastered"', () => {
+  const v = { rank: 150, verb: 'x' };
+  assert.equal(inPool(v, { tier: '100', pile: 'all' }, {}), false);
+  assert.equal(inPool(v, { tier: '500', pile: 'all' }, {}), true);
+  assert.equal(inPool(v, { tier: '100', pile: 'dont' }, { x: 'dont' }), true); // a pile ignores the tier
+  assert.equal(inPool(v, { tier: '500', pile: 'notmastered' }, { x: 'always' }), false);
+  assert.equal(inPool(v, { tier: '500', pile: 'notmastered' }, { x: 'dont' }), true);
+});
+
+test('drawFromDeck: one pass visits each verb once, then refills', () => {
+  const verbs = [1, 2, 3, 4].map(n => ({ rank: n, verb: 'v' + n }));
+  const settings = { tier: '100', pile: 'all' };
+  const deck = [];
+  const first = [1, 2, 3, 4].map(() => drawFromDeck(deck, verbs, settings, {}, null).verb);
+  assert.deepEqual([...first].sort(), ['v1', 'v2', 'v3', 'v4']);
+  assert.ok(drawFromDeck(deck, verbs, settings, {}, 'v1')); // refilled
+});
+
+test('drawFromDeck: skips verbs that left the selection, and handles an empty selection', () => {
+  const verbs = [{ rank: 1, verb: 'a' }, { rank: 2, verb: 'b' }];
+  const deck = [verbs[0], verbs[1]];
+  const mastered = { a: 'always' };
+  const picked = drawFromDeck(deck, verbs, { tier: '100', pile: 'notmastered' }, mastered, null);
+  assert.equal(picked.verb, 'b');
+  assert.equal(drawFromDeck([], verbs, { tier: '100', pile: 'dont' }, {}, null), undefined);
+});
+
+test('cards: conjugation cards only ask about forms that exist', () => {
+  for (let i = 0; i < 200; i++) {
+    const card = makeCard(ETRE, { mode: 'conj', dir: 'fr-en' }, i);
+    assert.ok(card.expected, 'expected form must not be empty');
+    assert.notEqual(card.tense, 'passe_compose'); // that tense is entirely empty
+  }
+});
+
+test('describeCard', () => {
+  assert.deepEqual(describeCard(meaningCard('fr-en')), { tag: 'French → English', prompt: 'être', sub: '#1' });
+  assert.deepEqual(describeCard(meaningCard('en-fr')), {
+    tag: 'English → French', prompt: ETRE.english, sub: 'Type the infinitive · #1',
+  });
+  const conj = { ...meaningCard(), mode: 'conj', tense: 'present', person: 3 };
+  assert.deepEqual(describeCard(conj), {
+    tag: 'Conjugate · présent', prompt: 'être', sub: ETRE.english + ' — nous',
+  });
+});

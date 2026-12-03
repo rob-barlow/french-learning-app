@@ -1,0 +1,78 @@
+// The card: the question, the answer box, and the buttons. After answering it also shows the
+// feedback and the "next" controls.
+
+import { useEffect, useRef } from 'react';
+import { describeCard } from '../lib/card.js';
+import Feedback from './Feedback.jsx';
+import PileOffer from './PileOffer.jsx';
+
+export default function FlashCard({ quiz, setPile }) {
+  const { card, outcome, input, setInput, submit, giveUp, nextCard, countAsCorrect } = quiz;
+  const answered = outcome !== null;
+
+  const answerBox = useRef(null);
+  const nextButton = useRef(null);
+
+  // Focus follows the flow: the answer box for each new question, the Next button once answered.
+  useEffect(() => {
+    if (card) answerBox.current.focus();
+  }, [card?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (answered) nextButton.current.focus();
+  }, [answered, card?.id]);
+
+  const text = card
+    ? describeCard(card)
+    : { tag: '', prompt: 'Nothing here yet', sub: 'No verbs in this selection. Pick another pile, or answer some cards first.' };
+
+  return (
+    <div className="card">
+      <div className="tag" id="tag">{text.tag}</div>
+      <p className="prompt" id="prompt">{text.prompt}</p>
+      <p className="sub" id="sub">{text.sub}</p>
+
+      <form
+        id="form"
+        autoComplete="off"
+        onSubmit={e => {
+          e.preventDefault();
+          submit();
+        }}
+      >
+        <input
+          type="text"
+          id="answer"
+          ref={answerBox}
+          value={input}
+          onChange={e => setInput(e.target.value)}
+          disabled={!card || answered}
+          autoCapitalize="off"
+          autoCorrect="off"
+          spellCheck={false}
+          aria-label="Your answer"
+        />
+        {card && !answered && <button type="submit" id="submit">Check</button>}
+      </form>
+
+      {card && !answered && (
+        <div className="actions" id="actions1">
+          <button type="button" className="ghost" id="dunno" onClick={giveUp}>I don't know</button>
+        </div>
+      )}
+
+      {answered && <Feedback key={card.id} card={card} grade={outcome.grade} />}
+
+      {answered && (
+        <div className="actions" id="actions2">
+          <button type="button" id="next" ref={nextButton} onClick={() => nextCard()}>Next →</button>
+          <span id="pileBtns" className="pilebtns">
+            {outcome.correct && <PileOffer key={card.id} verb={card.v.verb} prev={outcome.prev} setPile={setPile} />}
+          </span>
+          {!outcome.correct && outcome.grade !== 'skip' && (
+            <button type="button" className="ghost" id="override" onClick={countAsCorrect}>Count as correct</button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

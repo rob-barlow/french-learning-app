@@ -6,60 +6,7 @@
 <title>Verbes — French verb flashcards</title>
 </head>
 <body>
-<main>
-  <header class="top">
-    <h1>Verbes <span style="color:var(--mute);font-weight:400">· French verb flashcards</span></h1>
-    <div id="auth" class="auth">
-      <a id="signin" class="btn ghost hidden" href="#">Sign in with Google</a>
-      <span id="who" class="who hidden"></span>
-      <form id="signoutForm" method="POST" class="hidden">
-        <input type="hidden" name="return_to" id="signoutReturn">
-        <button class="ghost" type="submit">Sign out</button>
-      </form>
-    </div>
-  </header>
-
-  <div class="settings">
-    <label class="f">Mode
-      <select id="mode"><option value="meaning">Meaning</option><option value="conj">Conjugation</option></select></label>
-    <label class="f" id="dirWrap">Direction
-      <select id="dir"><option value="fr-en">French → English</option><option value="en-fr">English → French</option></select></label>
-    <label class="f">Top verbs
-      <select id="tier"><option value="100">100</option><option value="500">500</option><option value="1000">1000</option></select></label>
-    <label class="f">Practise
-      <select id="pile"><option value="all">All verbs</option><option value="notmastered">Not mastered</option><option value="dont">Don't know</option><option value="sometimes">Know sometimes</option><option value="always">Know every time</option></select></label>
-  </div>
-
-  <div class="stats">
-    <span>Session <b id="sCorrect">0</b>/<b id="sTotal">0</b></span>
-    <span>Streak <b id="sStreak">0</b></span>
-    <span>Know it <b id="sLearned">0</b></span>
-    <span>Don't know <b id="sDont">0</b></span>
-    <button class="ghost" id="reset" style="margin-left:auto;padding:2px 10px">Reset progress</button>
-  </div>
-
-  <div class="card">
-    <div class="tag" id="tag"></div>
-    <p class="prompt" id="prompt"></p>
-    <p class="sub" id="sub"></p>
-    <form id="form" autocomplete="off">
-      <input type="text" id="answer" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer">
-      <button type="submit" id="submit">Check</button>
-    </form>
-    <div class="actions" id="actions1"><button type="button" class="ghost" id="dunno">I don't know</button></div>
-    <div id="result" class="hidden"></div>
-    <div class="actions hidden" id="actions2">
-      <button type="button" id="next">Next →</button>
-      <span id="pileBtns" class="pilebtns"></span>
-      <button type="button" class="ghost" id="override">Count as correct</button>
-    </div>
-  </div>
-  <details id="piles" class="piles">
-    <summary>My piles</summary>
-    <div id="pilesPanel"></div>
-  </details>
-  <p class="foot">Tip: press Enter to check, Enter again for the next card. Accents are optional — a missing accent is marked "nearly". Frequency ranks: Lexique 3.83 (CC BY-SA).</p>
-</main>
-<script type="module" src="/src/main.js"></script>
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

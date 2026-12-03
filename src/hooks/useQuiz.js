@@ -1,0 +1,121 @@
+// The quiz: which card is showing, whether it has been answered, and the session score.
+//
+//   card     the current question (see lib/card.js), or null when the selection is empty
+//   outcome  null while unanswered, afterwards { grade, correct, prev }
+//              grade: 'ok' | 'near' | 'bad' | 'skip'
+//              correct: whether it counts as correct (can be flipped by "Count as correct")
+//              prev: the verb's pile *before* this answer, so it can be restored
+//   session  { correct, total, streak } for this visit (not saved)
+//
+// Piles live in useProgress; this hook reads them and asks for changes through `setPile`.
+
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import VERBS from '../data/verbs.js';
+import { makeCard } from '../lib/card.js';
+import { drawFromDeck } from '../lib/deck.js';
+import { grade, isCorrect } from '../lib/grade.js';
+
+const EMPTY_SESSION = { correct: 0, total: 0, streak: 0 };
+
+// A wrong answer comes round again after this many other cards.
+const REQUEUE_AFTER = 6;
+
+export function useQuiz({ settings, piles, setPile }) {
+  const deck = useRef([]); // mutable on purpose: it is bookkeeping, not something shown on screen
+  const lastVerb = useRef(null);
+  const cardCount = useRef(0);
+
+  const [card, setCard] = useState(null);
+  const [outcome, setOutcome] = useState(null);
+  const [input, setInput] = useState('');
+  const [session, setSession] = useState(EMPTY_SESSION);
+
+  // `forSettings`/`forPiles` default to the current ones; callers pass new values when they have
+  // just changed them and React has not re-rendered yet.
+  function nextCard(forSettings = settings, forPiles = piles) {
+    const verb = drawFromDeck(deck.current, VERBS, forSettings, forPiles, lastVerb.current);
+    setOutcome(null);
+    setInput('');
+    if (!verb) {
+      setCard(null);
+      return;
+    }
+    lastVerb.current = verb.verb;
+    cardCount.current += 1;
+    setCard(makeCard(verb, forSettings, cardCount.current));
+  }
+
+  // Throw the deck away and start again (settings changed, or progress was reset).
+  function startOver(forSettings, forPiles) {
+    deck.current = [];
+    nextCard(forSettings, forPiles);
+  }
+
+  // Before first paint, so the first card is there immediately rather than flashing "Nothing here yet".
+  useLayoutEffect(() => {
+    startOver();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  function resetSession() {
+    setSession(EMPTY_SESSION);
+  }
+
+  // Record an answer. `gradeResult` is 'ok' | 'near' | 'bad' | 'skip'.
+  function answer(gradeResult) {
+    const verb = card.v.verb;
+    const correct = isCorrect(gradeResult);
+
+    setOutcome({ grade: gradeResult, correct, prev: piles[verb] });
+    setSession(s => ({
+      correct: s.correct + (correct ? 1 : 0),
+      total: s.total + 1,
+      streak: correct ? s.streak + 1 : 0,
+    }));
+
+    if (!correct) {
+      setPile(verb, 'dont');
+      if (!deck.current.some(v => v.verb === verb)) {
+        deck.current.splice(Math.min(deck.current.length, REQUEUE_AFTER), 0, card.v);
+      }
+    }
+  }
+
+  function submit() {
+    if (!card) return;
+    if (outcome) return nextCard();
+    const result = grade(input, card);
+    if (result) answer(result);
+  }
+
+  function giveUp() {
+    if (card && !outcome) answer('skip');
+  }
+
+  // "Count as correct": the user says the marking was wrong. Undo the penalty.
+  function countAsCorrect() {
+    if (!outcome || outcome.correct || outcome.grade === 'skip') return; // can't claim a card you gave up on
+    const verb = card.v.verb;
+    setOutcome({ ...outcome, correct: true });
+    setSession(s => ({ ...s, correct: s.correct + 1, streak: s.streak + 1 }));
+    setPile(verb, outcome.prev ?? null); // back to where it was (or unsorted)
+    deck.current = deck.current.filter(v => v.verb !== verb);
+  }
+
+  // Enter moves on to the next card once answered, unless a button that does its own thing has focus.
+  const answered = outcome !== null;
+  useEffect(() => {
+    const onKeyDown = e => {
+      if (e.key !== 'Enter' || !answered) return;
+      if (['override', 'reset', 'next'].includes(document.activeElement.id)) return;
+      e.preventDefault();
+      nextCard();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  });
+
+  return {
+    card, outcome, input, session,
+    setInput, submit, giveUp, countAsCorrect, nextCard, startOver, resetSession,
+  };
+}
