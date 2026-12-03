@@ -1,10 +1,10 @@
 // Top-right corner: "Sign in with Google", or the user's name and a sign-out button.
 // Both just talk to the shared auth service, which does the real work.
+// `auth` is { loaded, user } from useUser (App owns it so progress syncing can use it too).
 
-import { AUTH_URL, useUser } from '../hooks/useUser.js';
+import { AUTH_URL } from '../hooks/useUser.js';
 
-export default function AuthStatus() {
-  const { loaded, user } = useUser();
+export default function AuthStatus({ auth: { loaded, user } }) {
   const here = window.location.href; // where the auth service should send people back to
 
   return (

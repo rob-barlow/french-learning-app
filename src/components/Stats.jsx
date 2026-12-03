@@ -1,6 +1,6 @@
 // The score line: this session's results, plus totals across all saved piles.
 
-export default function Stats({ session, piles, onReset }) {
+export default function Stats({ session, piles, saveFailed, onReset }) {
   const sorted = Object.values(piles);
   const known = sorted.filter(p => p === 'always').length;
   const unknown = sorted.filter(p => p === 'dont').length;
@@ -11,6 +11,7 @@ export default function Stats({ session, piles, onReset }) {
       <span>Streak <b id="sStreak">{session.streak}</b></span>
       <span>Know it <b id="sLearned">{known}</b></span>
       <span>Don't know <b id="sDont">{unknown}</b></span>
+      {saveFailed && <span className="syncerror">Couldn't save to your account</span>}
       <button className="ghost" id="reset" style={{ marginLeft: 'auto', padding: '2px 10px' }} onClick={onReset}>
         Reset progress
       </button>

@@ -1,51 +1,130 @@
-// The user's saved progress: their settings and their piles, kept in localStorage.
+// The user's saved progress: their settings and their piles.
 //
-// This is the one place that knows where progress is stored. (Syncing piles to the server
-// for signed-in users would plug in here without touching the quiz or the UI.)
+//   Signed out: kept in localStorage only.
+//   Signed in:  the account (languages-api) is the source of truth. localStorage keeps a copy, so
+//               the app still opens instantly and works if the network is down.
+//
+// This is the one place that knows where progress is stored; the quiz and the UI just read
+// `piles` and call `setPile`.
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { api, API_URL } from '../lib/api.js';
 import { DEFAULT_SETTINGS, STORAGE_KEY } from '../lib/constants.js';
+import { mergePiles, planSync, samePiles } from '../lib/sync.js';
 
-// localStorage can be unavailable (private mode, blocked), so every access is guarded.
+// What's saved: { settings, piles, owner }. `owner` is the account these piles were last synced
+// with (null for anonymous progress); it stops one person's progress being offered to another
+// person's account on a shared browser.
 function load() {
-  const fresh = { settings: DEFAULT_SETTINGS, piles: {} };
+  const fresh = { settings: DEFAULT_SETTINGS, piles: {}, owner: null };
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (saved && saved.settings) {
       return {
         settings: { ...DEFAULT_SETTINGS, ...saved.settings },
         piles: saved.piles || {},
+        owner: saved.owner ?? null,
       };
     }
   } catch {
-    // fall through to a fresh start
+    // localStorage can be unavailable or hold junk: start fresh
   }
   return fresh;
 }
 
-export function useProgress() {
+// `user` is the signed-in user ({ sub, ... }) or null.
+export function useProgress(user) {
   const [progress, setProgress] = useState(load);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const [syncCount, setSyncCount] = useState(0); // goes up whenever the account's piles replace the local ones
+  const latest = useRef(progress);
+  latest.current = progress;
 
+  const useAccount = Boolean(user && API_URL);
+
+  // Keep the local copy up to date.
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
     } catch {
-      // not being able to save is not fatal
+      // not being able to save locally is not fatal
     }
   }, [progress]);
+
+  // Server calls run one at a time, in the order they were made, so quickly ticking and unticking
+  // a box can't arrive out of order. A failure only shows a warning; the local copy still works.
+  const queue = useRef(Promise.resolve());
+  function enqueue(task) {
+    queue.current = queue.current.then(task).then(
+      () => setSaveFailed(false),
+      () => setSaveFailed(true),
+    );
+  }
+
+  // When someone signs in: load their piles from the account.
+  useEffect(() => {
+    if (!useAccount) return;
+    let cancelled = false; // set if this effect is torn down (user changed, or React dev re-run)
+
+    enqueue(async () => {
+      const server = await api.listPiles();
+      if (cancelled) return;
+
+      let piles = server;
+      const { extra } = planSync({
+        local: latest.current.piles,
+        server,
+        owner: latest.current.owner,
+        sub: user.sub,
+      });
+      const count = Object.keys(extra).length;
+      if (count > 0) {
+        const add = window.confirm(
+          `${count} verb${count === 1 ? '' : 's'} you sorted on this device ${count === 1 ? "isn't" : "aren't"} in your account yet.\n\n` +
+            `OK: add them to your account.\nCancel: discard them and use your account's progress.`,
+        );
+        if (add) {
+          await api.importPiles(extra);
+          piles = mergePiles(server, extra);
+        }
+      }
+      if (cancelled) return;
+
+      const changed = !samePiles(latest.current.piles, piles);
+      setProgress(p => ({ ...p, piles, owner: user.sub }));
+      if (changed) setSyncCount(n => n + 1);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.sub, useAccount]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const setSettings = settings => setProgress(p => ({ ...p, settings }));
 
   // pile = 'dont' | 'sometimes' | 'always', or null to take the verb out of every pile
-  const setPile = (verb, pile) =>
+  function setPile(verb, pile) {
     setProgress(p => {
       const piles = { ...p.piles };
       if (pile) piles[verb] = pile;
       else delete piles[verb];
       return { ...p, piles };
     });
+    if (useAccount) enqueue(() => (pile ? api.setPile(verb, pile) : api.removePile(verb)));
+  }
 
-  const clearPiles = () => setProgress(p => ({ ...p, piles: {} }));
+  function clearPiles() {
+    setProgress(p => ({ ...p, piles: {} }));
+    if (useAccount) enqueue(() => api.clearPiles());
+  }
 
-  return { settings: progress.settings, piles: progress.piles, setSettings, setPile, clearPiles };
+  return {
+    settings: progress.settings,
+    piles: progress.piles,
+    setSettings,
+    setPile,
+    clearPiles,
+    saveFailed,
+    syncCount,
+  };
 }

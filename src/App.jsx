@@ -1,6 +1,7 @@
 // The whole page. It owns the two pieces of state (saved progress and the running quiz)
 // and wires them to the components, which are otherwise just markup.
 
+import { useEffect } from 'react';
 import VERBS from './data/verbs.js';
 import FlashCard from './components/FlashCard.jsx';
 import Header from './components/Header.jsx';
@@ -9,10 +10,17 @@ import Settings from './components/Settings.jsx';
 import Stats from './components/Stats.jsx';
 import { useProgress } from './hooks/useProgress.js';
 import { useQuiz } from './hooks/useQuiz.js';
+import { useUser } from './hooks/useUser.js';
 
 export default function App() {
-  const { settings, piles, setSettings, setPile, clearPiles } = useProgress();
+  const auth = useUser();
+  const { settings, piles, setSettings, setPile, clearPiles, saveFailed, syncCount } = useProgress(auth.user);
   const quiz = useQuiz({ settings, piles, setPile });
+
+  // When the account's piles replace the ones loaded from this browser, the deck may be out of date.
+  useEffect(() => {
+    if (syncCount > 0) quiz.startOver(settings, piles);
+  }, [syncCount]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Any setting changes which verbs are in play, so start a fresh deck with the new value.
   function changeSetting(key, value) {
@@ -34,9 +42,9 @@ export default function App() {
 
   return (
     <main>
-      <Header />
+      <Header auth={auth} />
       <Settings settings={settings} onChange={changeSetting} />
-      <Stats session={quiz.session} piles={piles} onReset={resetProgress} />
+      <Stats session={quiz.session} piles={piles} saveFailed={saveFailed} onReset={resetProgress} />
       <FlashCard quiz={quiz} setPile={setPile} />
       <PilesPanel piles={piles} setPile={setPile} />
       <p className="foot">

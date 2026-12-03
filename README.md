@@ -18,17 +18,37 @@ npm test          # unit tests for the quiz logic
 npm run dev:wrangler  # run the production build under wrangler (uses .env.production)
 ```
 
-## Sign-in
+## Sign-in and saved progress
 
-Sign-in is handled by the separate [`auth`](../auth) service (Google OIDC, shared session
-cookie for `*.robdev.uk`). This app just links to it and asks it who is signed in
-(`GET <auth>/me`, with credentials). The auth service URL comes from `VITE_AUTH_URL`:
+Two separate services do the account work; this app is just a client of both:
 
-- dev: `.env.development` → `http://localhost:8787` (run `npm run dev` in `../auth` too;
-  this app's dev server uses port 8788)
-- production: `.env.production` → set to your real `https://auth.robdev.uk`
+- [`auth`](../auth): Google sign-in. Sets a session cookie shared across the parent domain.
+- [`languages-api`](../languages-api): stores each user's piles in a database.
 
-If `VITE_AUTH_URL` is empty the sign-in UI is hidden.
+Their URLs come from `VITE_AUTH_URL` and `VITE_API_URL` (`.env.development` for `npm run dev`,
+`.env.production` for builds). If `VITE_API_URL` is empty, accounts are simply not used.
+
+**Signed out**: progress lives in `localStorage`, exactly as before.
+
+**Signed in**: the account is the source of truth and `localStorage` keeps a copy.
+- On sign-in the account's piles are loaded. If this browser has piles the account doesn't, the
+  user is asked once whether to add them (OK) or discard them (Cancel).
+- Each change (answering, ticking, moving between piles, reset) is also sent to the API, in order.
+  If a save fails, "Couldn't save to your account" appears; the app keeps working locally.
+- If the same verb is in different piles, the account's version wins.
+- Progress on a browser that last belonged to a *different* account is never offered to the new one.
+
+All of this lives in `src/hooks/useProgress.js` (the rules are in `src/lib/sync.js`).
+
+### Running everything locally
+
+```bash
+cd ../auth          && npm run dev     # http://localhost:8787
+cd ../languages-api && npm run dev     # http://localhost:8789 (needs .dev.vars, see its README)
+npm run dev                            # http://localhost:8788
+```
+
+Then sign in on `http://localhost:8788`. The cookie is set for `localhost`, so it works across ports.
 
 ## Project layout
 
@@ -42,10 +62,10 @@ src/
   App.jsx             the page: owns progress + quiz state, wires up the components
   components/         Header, AuthStatus, Settings, Stats, FlashCard, Feedback, PileOffer, PilesPanel
   hooks/
-    useProgress.js    saved settings + piles (localStorage); the one place that knows where
+    useProgress.js    saved settings + piles (localStorage + account sync); the one place that knows where
     useQuiz.js        current card, answering, session score, "count as correct"
     useUser.js        who is signed in (asks the auth service)
-  lib/                pure logic, no React: grade.js, deck.js, card.js, text.js, constants.js
+  lib/                pure logic, no React: grade.js, deck.js, card.js, text.js, sync.js, api.js, constants.js
   data/verbs.js       verb data: rank, meaning, example, conjugations
   style.css           styles (light/dark)
 test/logic.test.js    unit tests for lib/ (npm test)

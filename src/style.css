@@ -55,3 +55,4 @@ button.small{padding:3px 8px;font-size:.75rem}
 .auth .who{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
 .auth button.ghost,a.btn.ghost{padding:4px 10px;font-size:.8rem}
 a.btn{display:inline-block;text-decoration:none;border-radius:10px;border:1px solid var(--line);color:var(--mute)}
+.syncerror{color:var(--bad)}

@@ -17,6 +17,9 @@ export const PILES = {
   always: 'Know every time',
 };
 
+// Which language this site teaches. Sent to the API so each language's piles are kept apart.
+export const LANG = 'fr';
+
 // localStorage key. Don't change it: it holds existing users' progress.
 export const STORAGE_KEY = 'frverbs.v1';
 
