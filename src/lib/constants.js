@@ -8,4 +8,7 @@ export const PILES = {
   always: 'Know every time',
 };
 
-export const DEFAULT_SETTINGS = { mode: 'meaning', dir: 'fr-en', tier: '100', pile: 'all' };
+export const DEFAULT_SETTINGS = {
+  mode: 'meaning', dir: 'fr-en', tier: '100', pile: 'all',
+  tenses: null, // conjugation mode: the tense keys to ask about; null means all of them
+};

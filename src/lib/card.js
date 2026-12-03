@@ -13,7 +13,12 @@ export function makeCard(verb, settings, id, language) {
   const card = { id, v: verb, mode: settings.mode, dir: settings.dir };
   if (settings.mode === 'conj') {
     // Some verbs have gaps (empty strings) for forms that don't exist; only ask about real ones.
-    const tenses = language.tenses.map(t => t.key).filter(key => verb.conjugations[key].some(Boolean));
+    // Only the tenses the user picked (settings.tenses; null = all).
+    const wanted = settings.tenses ?? language.tenses.map(t => t.key);
+    const tenses = language.tenses.map(t => t.key)
+      .filter(key => wanted.includes(key) && verb.conjugations[key].some(Boolean));
+    // This verb has none of the chosen tenses (e.g. a defective verb): fall back to any it has.
+    if (!tenses.length) tenses.push(...language.tenses.map(t => t.key).filter(key => verb.conjugations[key].some(Boolean)));
     card.tense = randomItem(tenses);
     const forms = verb.conjugations[card.tense];
     card.person = randomItem(forms.map((form, i) => (form ? i : -1)).filter(i => i >= 0));
