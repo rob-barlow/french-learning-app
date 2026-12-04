@@ -1,0 +1,47 @@
+# Language learning apps: notes for Claude
+
+Multi-site verb-flashcard platform. One React codebase builds three separate sites (French, Italian,
+Spanish), each deployed as its own Cloudflare Worker. Read `README.md` first, then `src/languages/README.md`.
+
+## Where things live
+
+| What | Where |
+|---|---|
+| This repo: the sites (React 19 + Vite 7, plain JS/JSX) | `c:\dev\repos\github\language-learning-apps` |
+| Central API (Worker + D1) | sibling repo `..\languages-api` (read its README) |
+| Google sign-in service (Worker) | sibling repo `..\auth` |
+| Decisions and specs | `docs/` (see below) |
+
+Per-language config is `src/languages/<fr|it|es>/`; the language is chosen at build time with `VITE_LANG`.
+Verb data for Italian and Spanish is generated: see `tools/verb-data/README.md`. Never hand-edit `verbs.js`.
+
+## Commands
+
+- `npm test` runs the unit and data tests (`node --test`). Run it before committing. The API repo has its own `npm test`.
+- `npm run dev` (French, 8788), `dev:it` (8790), `dev:es` (8791). Auth runs on 8787, the API on 8789.
+- `npm run build:all` builds `dist/`, `dist-it/`, `dist-es/`.
+
+## Rules (decided with the owner; do not relitigate)
+
+- The French app is no longer frozen (that rule applied only to the React refactor), but shared UI changes show up on
+  all three sites, so check each one.
+- One codebase, separate sites, separate deploys. Do not rename the French Worker `name` in `wrangler.jsonc`
+  (that would create a new Worker).
+- Google sign-in only. The session is a JWT cookie on `.robdev.uk`; the API trusts it via the auth service's public key.
+- Prefer readable code and a clear folder hierarchy over cleverness. Comment the why, not the what.
+- Record real decisions in `docs/decisions/` and keep `docs/specs/` current as work proceeds.
+- Make changes in small commits, one concern each. Do not commit or push unless asked.
+- Do not disable certificate or revocation checks to get around a network problem.
+
+## Windows pitfalls
+
+- `curl` fails the revocation check (`CRYPT_E_NO_REVOCATION_CHECK`): use Python `urllib` instead of turning checks off.
+- Backslash escapes get mangled when code goes through a shell heredoc (`\b` becomes a backspace). Use the Edit
+  or Write tool, or build such characters with `chr(92)`, and scan for control characters afterwards.
+- spaCy multiprocessing needs a `main()` guard. The corpus scripts need a venv with spaCy and verbecc.
+
+## Docs
+
+- `docs/decisions/NNNN-title.md`: one short file per decision (what, why, alternatives rejected). Add, don't rewrite history:
+  supersede an old decision with a new file.
+- `docs/specs/<feature>.md`: the plan for a feature: data model, API, UI, build order, open questions.
