@@ -1,5 +1,5 @@
 // Who is signed in, according to the shared auth service. Sign-in itself happens on that service
-// (Google OIDC); it sets a session cookie for the parent domain, which `/me` reads.
+// (Google or email code); it sets a session cookie for the parent domain, which `/me` reads.
 
 import { useEffect, useState } from 'react';
 

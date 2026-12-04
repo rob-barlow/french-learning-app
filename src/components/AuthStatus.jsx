@@ -1,4 +1,4 @@
-// Top-right corner: "Sign in with Google", or the user's name and a sign-out button.
+// Top-right corner: "Sign in", or the user's name and a sign-out button.
 // Both just talk to the shared auth service, which does the real work.
 // `auth` is { loaded, user } from useUser (App owns it so progress syncing can use it too).
 
@@ -15,7 +15,7 @@ export default function AuthStatus({ auth: { loaded, user } }) {
           className="btn ghost"
           href={`${AUTH_URL}/login?return_to=${encodeURIComponent(here)}`}
         >
-          Sign in with Google
+          Sign in
         </a>
       )}
       {user && (
