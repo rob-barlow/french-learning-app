@@ -9,7 +9,7 @@ Spanish), each deployed as its own Cloudflare Worker. Read `README.md` first, th
 |---|---|
 | This repo: the sites (React 19 + Vite 7, plain JS/JSX) | `c:\dev\repos\github\language-learning-apps` |
 | Central API (Worker + D1) | sibling repo `..\languages-api` (read its README) |
-| Google sign-in service (Worker) | sibling repo `..\auth` |
+| Sign-in service, Google or email code (Worker) | sibling repo `..\auth` |
 | Decisions and specs | `docs/` (see below) |
 
 Per-language config is `src/languages/<fr|it|es>/`; the language is chosen at build time with `VITE_LANG`.
@@ -27,7 +27,7 @@ Verb data for Italian and Spanish is generated: see `tools/verb-data/README.md`.
   all three sites, so check each one.
 - One codebase, separate sites, separate deploys. Do not rename the French Worker `name` in `wrangler.jsonc`
   (that would create a new Worker).
-- Google sign-in only. The session is a JWT cookie on `.robdev.uk`; the API trusts it via the auth service's public key.
+- Sign-in is Google or an emailed code (the `auth` repo). The session is a JWT cookie on `.robdev.uk`; the API trusts it via the auth service's public key.
 - Prefer readable code and a clear folder hierarchy over cleverness. Comment the why, not the what.
 - Record real decisions in `docs/decisions/` and keep `docs/specs/` current as work proceeds.
 - Make changes in small commits, one concern each. Do not commit or push unless asked.

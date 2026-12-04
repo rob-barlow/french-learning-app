@@ -103,7 +103,7 @@ Behaviour notes:
   current UTC week.
 - **Scoreboard query:** reads the `scores` table (`total`, or `week_points` where `week_start` is this week), joined to
   `profiles` where `public = 1`, grouped by user, top 50, ties broken by display name. `lang=all` sums every language.
-  The caller's own rank is a second query so they see it even outside the top 50. No email, Google name or picture is
+  The caller's own rank is a second query so they see it even outside the top 50. No email, account name or picture is
   ever returned. `GET /languages/:lang/score` is a single-row read of `scores`.
 - **Rate limit:** at most **30 answers per minute** per user (429 otherwise), counted from the log itself.
 - **Daily ceiling:** at most **1,000 answers per UTC day** per user (429 otherwise). That is at most 150,000 points a

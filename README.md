@@ -26,7 +26,7 @@ npm run dev:wrangler  # run the production build under wrangler (uses .env.produ
 
 Two separate services do the account work; this app is just a client of both:
 
-- [`auth`](../auth): Google sign-in. Sets a session cookie shared across the parent domain.
+- [`auth`](../auth): Google or email-code sign-in. Sets a session cookie shared across the parent domain.
 - [`languages-api`](../languages-api): stores each user's piles in a database.
 
 Their URLs come from `VITE_AUTH_URL` and `VITE_API_URL` (`.env.development` for `npm run dev`,
