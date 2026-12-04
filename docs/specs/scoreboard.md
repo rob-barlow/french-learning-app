@@ -85,7 +85,7 @@ the week started), and a small script in `languages-api/scripts/` does that if t
 | `POST` | `/languages/:lang/answers` | `{ verb, mode, dir?, tense?, correct, correction? }` | `{ awarded, total }`, `total` = this user's all-time points in this language |
 | `POST` | `/languages/:lang/answers/import` | `{ points }` | `{ imported, total }`. `imported` is `min(points, 150000)`. Once per user per language (409 if already imported) |
 | `GET` | `/languages/:lang/score` | | `{ total, week }` for this user and language |
-| `GET` | `/scoreboard?lang=fr\|it\|es\|all&period=all\|week` | | `{ entries: [{ rank, name, points, you }], you: { rank, points } \| null }`. **Public** (works signed out) |
+| `GET` | `/scoreboard?lang=fr\|it\|es\|all&period=all\|week` | | `{ entries: [{ rank, name, points, you }], you: { points, rank, listed } \| null }` (`rank` is null if you are not listed). **Public** (works signed out) |
 | `GET` | `/me/profile` | | `{ displayName, public }` or `{ displayName: null, public: false }` |
 | `PUT` | `/me/profile` | `{ displayName, public }` | the saved profile; 409 if the name is taken |
 
@@ -108,7 +108,8 @@ Behaviour notes:
 - **Rate limit:** at most **30 answers per minute** per user (429 otherwise), counted from the log itself.
 - **Daily ceiling:** at most **1,000 answers per UTC day** per user (429 otherwise). That is at most 150,000 points a
   day, which is why one imported total is capped at the same figure.
-- The scoreboard response can be cached for ~30 s (`Cache-Control`) to keep D1 reads down.
+- The scoreboard is not cached: it reads one `scores` row per player, and the response differs per caller (`you`).
+- An import uses the extra unique index in `0003_import_once.sql`, so "once per language" holds even for simultaneous requests.
 
 ## Front end
 
